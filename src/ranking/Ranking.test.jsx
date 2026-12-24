@@ -35,6 +35,20 @@ describe('Ranking', () => {
     ]);
   });
 
+  it('o pódio mostra os três primeiros, com o primeiro no meio; empate divide o lugar', async () => {
+    abrir();
+    await screen.findByTestId('ranking-voce');
+    const lugares = Array.from(screen.getByTestId('podio').children, (l) => l.textContent);
+    expect(lugares).toEqual(['Você12 pontos2º', 'Beto20 pontos1º', 'Carla12 pontos2º']);
+  });
+
+  it('com menos de três pessoas pontuando, não há pódio', async () => {
+    responder([RANKING[0], RANKING[1], RANKING[3]]);
+    abrir();
+    expect(await linhas()).toHaveLength(3);
+    expect(screen.queryByTestId('podio')).not.toBeInTheDocument();
+  });
+
   it('com mais de 50 pessoas, mostra as 50 primeiras e a linha da pessoa no fim', async () => {
     const outras = Array.from({ length: 60 }, (_, i) => ({
       _id: `p${i}`,

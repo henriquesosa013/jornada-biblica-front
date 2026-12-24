@@ -1,0 +1,73 @@
+/* Pódio do ranking. Importado por Ranking.jsx. A altura acompanha a posição: quem empata fica no
+   mesmo degrau. */
+.podio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.podio-lugar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.podio-nome {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.podio-lugar > span {
+  color: var(--texto-secundario);
+  font-size: 1rem;
+}
+
+.podio-degrau {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 4.5rem;
+  margin-top: 0.625rem;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background-color: var(--certo-fundo);
+  font-family: var(--letra-leitura);
+  font-variant-numeric: lining-nums;
+  font-weight: 700;
+}
+
+.podio-lugar > .podio-degrau {
+  color: var(--certo-texto);
+  font-size: 1.75rem;
+}
+
+.podio-2 .podio-degrau {
+  height: 6rem;
+  background-color: var(--ceu);
+}
+
+.podio-lugar.podio-2 > .podio-degrau {
+  color: var(--texto);
+}
+
+.podio-1 .podio-degrau {
+  height: 8rem;
+  background-color: var(--destaque);
+}
+
+.podio-lugar.podio-1 > .podio-degrau {
+  color: var(--sobre-destaque);
+  font-size: 2.5rem;
+}
+
+.podio-voce .podio-nome {
+  color: var(--destaque-texto);
+}

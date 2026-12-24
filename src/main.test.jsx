@@ -216,6 +216,7 @@ describe('contraste do tema (NFR4.1)', () => {
       'bible/versiculo.css',
       'home/home.css',
       'quiz/quiz.css',
+      'ranking/ranking.css',
     ]) {
       expect(read(nome), nome).not.toMatch(/#[\da-f]{3,8}\b|rgba?\(/i);
     }

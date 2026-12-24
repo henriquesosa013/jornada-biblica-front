@@ -4,6 +4,8 @@ import AbasDaComunidade from '../app/AbasDaComunidade.jsx';
 import { useServices } from '../shared/services.jsx';
 import EstadoDaChamada from '../shared/ui/EstadoDaChamada.jsx';
 import { LIMITE, montarRanking } from './classificacao.js';
+import Podio from './Podio.jsx';
+import './ranking.css';
 import { carregarMeuId, carregarRanking } from './rankingApi.js';
 
 // Mesmo desenho do Perfil: o resultado guardado leva a tentativa a que pertence, e a resposta de
@@ -73,6 +75,7 @@ function Tabela({ pessoas, meuId }) {
   const { linhas, minhaLinhaFora } = useMemo(() => montarRanking(pessoas, meuId), [pessoas, meuId]);
   return (
     <>
+      <Podio pessoas={linhas} />
       {pessoas.length > LIMITE ? <p>As {LIMITE} primeiras pessoas.</p> : null}
       <Table className="tabela-calma" aria-labelledby="titulo-ranking" data-testid="ranking-tabela">
         <thead>

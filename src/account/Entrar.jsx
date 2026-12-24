@@ -12,7 +12,6 @@ const FIELDS = ['email', 'password'];
 // Avisos que chegam pela navegação (estado da rota): vindo do cadastro ou de acesso expirado.
 const NOTICES = {
   'account-created': { variant: 'success', text: 'Conta criada. Entre para continuar.' },
-  'password-changed': { variant: 'success', text: 'Senha trocada. Entre com a senha nova.' },
   expired: { variant: 'info', text: 'Seu acesso expirou. Entre de novo para continuar.' },
 };
 
@@ -177,16 +176,6 @@ export default function Entrar() {
       </Form>
 
       <p className="mt-3 mb-0">
-        <Link
-          to="/esqueci-senha"
-          state={{ email: values.email.trim() }}
-          className="link-toque"
-          data-testid="link-esqueci-senha"
-        >
-          Esqueci minha senha
-        </Link>
-      </p>
-      <p className="mb-0">
         Ainda não tem conta?{' '}
         <Link to="/criar-conta" className="link-toque" data-testid="link-criar-conta">
           Criar conta

@@ -22,8 +22,6 @@ function classifyByRoute(route, status, body) {
     return 'email-in-use';
   }
   if (route === 'POST /login' && status === 403) return 'suspended';
-  if (route === 'POST /password/reset' && status === 400) return 'bad-code';
-  if (route === 'POST /password/forgot' && status === 503) return 'email-off';
   if (route === 'POST /login' && (status === 404 || status === 400)) {
     return 'bad-credentials';
   }
@@ -40,7 +38,7 @@ function classifyByRoute(route, status, body) {
 /**
  * ApiClient: único lugar que fala com a API (ADR-002). Devolve sempre `{ok: true, data}` ou
  * `{ok: false, kind}`, com `kind` em: email-in-use, bad-credentials, session-expired,
- * already-answered, conflict, suspended, bad-code, email-off, unavailable, unexpected. Nunca lança por causa de uma resposta da API.
+ * already-answered, conflict, suspended, unavailable, unexpected. Nunca lança por causa de uma resposta da API.
  *
  * @param {object} options
  * @param {string} options.baseUrl endereço configurado da API (VITE_API_URL)

@@ -12,7 +12,6 @@
 //   adminOnly:     o item só aparece no menu de quem administra (a API é quem confere)
 //   group:         (opcional) endereços que também acendem este item do menu
 import CriarConta from '../account/CriarConta.jsx';
-import EsqueciSenha from '../account/EsqueciSenha.jsx';
 import Entrar from '../account/Entrar.jsx';
 import Perfil from '../account/Perfil.jsx';
 import Amigos from '../amigos/Amigos.jsx';
@@ -131,15 +130,6 @@ export const areas = [
     requiresLogin: false,
     guestOnly: true,
     component: Entrar,
-  },
-  {
-    id: 'esqueci-senha',
-    label: 'Esqueci minha senha',
-    path: '/esqueci-senha',
-    inMenu: false,
-    requiresLogin: false,
-    guestOnly: true,
-    component: EsqueciSenha,
   },
   {
     id: 'criar-conta',

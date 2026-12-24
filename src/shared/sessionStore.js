@@ -1,6 +1,6 @@
 // SessionStore: dono da sessão (token) e do motivo do seu fim.
-// NFR5.2: da sessão, a única coisa gravada no navegador é o token, na chave abaixo. (O último
-// capítulo lido, que não identifica ninguém, fica em bible/leituraGuardada.js.)
+// NFR5.2: da sessão, a única coisa gravada no navegador é o token, na chave abaixo. (O que é
+// da leitura não identifica ninguém e fica em src/bible.)
 export const TOKEN_KEY = 'jb.token';
 
 /**

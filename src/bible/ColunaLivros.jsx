@@ -9,6 +9,7 @@ export default function ColunaLivros({
   estado,
   livros,
   livroAtual,
+  progresso = {},
   onEscolher,
   onRetry,
   tituloRef,
@@ -29,6 +30,7 @@ export default function ColunaLivros({
         <ul className="list-unstyled mb-0" aria-labelledby="coluna-livros-titulo">
           {livros.map((nome, indice) => {
             const atual = nome === livroAtual;
+            const leitura = progresso[nome];
             return (
               <li key={`${indice}-${nome}`}>
                 <button
@@ -42,6 +44,13 @@ export default function ColunaLivros({
                   {atual ? (
                     <span className="bible-mark" aria-hidden="true">
                       ✓
+                    </span>
+                  ) : null}
+                  {leitura ? (
+                    <span className="bible-lidos">
+                      {leitura.lidos.length >= leitura.total
+                        ? 'Livro lido'
+                        : `${leitura.lidos.length} de ${leitura.total} lidos`}
                     </span>
                   ) : null}
                 </button>

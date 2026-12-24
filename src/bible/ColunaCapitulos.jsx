@@ -11,6 +11,7 @@ export default function ColunaCapitulos({
   estado,
   capitulos,
   capituloAtual,
+  lidos = [],
   onEscolher,
   onRetry,
   voltarPara,
@@ -48,6 +49,17 @@ export default function ColunaCapitulos({
           onRetry={onRetry}
           emptyText="Nenhum capítulo encontrado para este livro."
         >
+          {lidos.length > 0 ? (
+            <div className="bible-progresso" data-testid="progresso-do-livro">
+              <p>{`${lidos.length} de ${capitulos.length} lidos`}</p>
+              <progress
+                className="barra-progresso"
+                value={lidos.length}
+                max={capitulos.length}
+                aria-label={`Leitura de ${livro}`}
+              />
+            </div>
+          ) : null}
           <div
             role="group"
             aria-labelledby="coluna-capitulos-titulo"
@@ -55,12 +67,14 @@ export default function ColunaCapitulos({
           >
             {capitulos.map((numero) => {
               const atual = numero === capituloAtual;
+              const lido = lidos.includes(numero);
               return (
                 <button
                   key={numero}
                   type="button"
                   className="bible-item bible-item-chapter"
-                  aria-label={`Capítulo ${numero}`}
+                  data-lido={lido || undefined}
+                  aria-label={`Capítulo ${numero}${lido ? ', lido' : ''}`}
                   aria-current={atual ? 'true' : undefined}
                   onClick={() => onEscolher(numero)}
                   data-testid={`capitulo-${numero}`}

@@ -185,6 +185,30 @@
   line-height: 1.15;
 }
 
+.inicio-leitura {
+  width: 100%;
+  max-width: 24rem;
+  margin-bottom: 0.75rem;
+}
+
+.inicio-leitura .barra-progresso {
+  height: 0.625rem;
+  margin-bottom: 0.5rem;
+  background-color: var(--arvore);
+}
+
+.inicio-leitura .barra-progresso::-webkit-progress-bar {
+  background-color: var(--arvore);
+}
+
+.inicio-leitura .barra-progresso::-webkit-progress-value {
+  background-color: var(--sobre-acento);
+}
+
+.inicio-leitura .barra-progresso::-moz-progress-bar {
+  background-color: var(--sobre-acento);
+}
+
 .btn-claro {
   --bs-btn-color: var(--texto);
   --bs-btn-bg: var(--superficie);

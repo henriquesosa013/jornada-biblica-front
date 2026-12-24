@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useServices } from '../shared/services.jsx';
 import { carregarCapitulos, carregarLivros, carregarVersiculos } from './bibleApi.js';
@@ -8,7 +8,10 @@ import ColunaLivros from './ColunaLivros.jsx';
 import ColunaTexto from './ColunaTexto.jsx';
 import { guardarLeitura } from './leituraGuardada.js';
 import { lerLocalizacaoBiblia, linkBiblia, restanteDoCaminho } from './localizacao.js';
+import { lerProgresso, marcarCapitulo } from './progressoDeLeitura.js';
 import useApiList from './useApiList.js';
+
+const NENHUM = [];
 
 // Mesma faixa do bible.css: abaixo dela aparece um passo de cada vez.
 const EM_PASSOS = '(max-width: 61.99em)';
@@ -49,6 +52,16 @@ export default function BibleArea() {
     if (abriu && hash)
       document.getElementById(hash.slice(1))?.scrollIntoView?.({ block: 'center' });
   }, [abriu, hash]);
+
+  const [progresso, setProgresso] = useState(lerProgresso);
+  const lidos = progresso.livros[livro]?.lidos ?? NENHUM;
+
+  function marcarLido(lido) {
+    const alvo = { livro, capitulo, total: capitulos.dados.length };
+    const { progresso: novo, salvou } = marcarCapitulo(alvo, lido);
+    setProgresso(novo);
+    return salvou;
+  }
 
   // Foco no cabeçalho do texto só quando a troca veio dos botões "anterior" e "próximo"
   // (NFR4.2): escolher pela grade ou pela lista não tira a pessoa de onde ela está.
@@ -102,6 +115,7 @@ export default function BibleArea() {
           estado={livros.estado}
           livros={livros.dados}
           livroAtual={livro}
+          progresso={progresso.livros}
           onEscolher={escolherLivro}
           onRetry={livros.tentarDeNovo}
           tituloRef={livrosRef}
@@ -111,6 +125,7 @@ export default function BibleArea() {
           estado={capitulos.estado}
           capitulos={capitulos.dados}
           capituloAtual={capitulo}
+          lidos={lidos}
           onEscolher={escolherCapitulo}
           onRetry={capitulos.tentarDeNovo}
           voltarPara={livro === null ? undefined : '/biblia'}
@@ -124,6 +139,8 @@ export default function BibleArea() {
           onRetry={versiculos.tentarDeNovo}
           capitulos={capitulos.dados}
           estadoCapitulos={capitulos.estado}
+          lidos={lidos}
+          onMarcarLido={marcarLido}
           onNavegar={irParaVizinho}
           voltarPara={livro === null ? undefined : linkBiblia(livro)}
           tituloRef={tituloRef}

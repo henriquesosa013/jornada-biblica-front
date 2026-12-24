@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import EstadoDaChamada from '../shared/ui/EstadoDaChamada.jsx';
+import CapituloLido from './CapituloLido.jsx';
 import { guardarLetra, lerLetra } from './letraGuardada.js';
 import NavegacaoCapitulo from './NavegacaoCapitulo.jsx';
 import TamanhoDaLetra from './TamanhoDaLetra.jsx';
@@ -20,6 +21,8 @@ export default function ColunaTexto({
   onRetry,
   capitulos,
   estadoCapitulos,
+  lidos = [],
+  onMarcarLido,
   onNavegar,
   voltarPara,
   tituloRef,
@@ -75,6 +78,16 @@ export default function ColunaTexto({
               />
             </EstadoDaChamada>
           </div>
+          {estado === 'ready' && estadoCapitulos === 'ready' && capitulos.includes(capitulo) ? (
+            <CapituloLido
+              key={`lido-${livro}|${capitulo}`}
+              livro={livro}
+              lido={lidos.includes(capitulo)}
+              lidos={lidos.length}
+              total={capitulos.length}
+              onMarcar={onMarcarLido}
+            />
+          ) : null}
           <NavegacaoCapitulo
             capitulos={capitulos}
             pronta={estadoCapitulos === 'ready'}

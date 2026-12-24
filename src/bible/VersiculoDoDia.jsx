@@ -1,6 +1,9 @@
 import { Component, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useServices } from '../shared/services.jsx';
 import { SLOW_TEXT } from '../shared/ui/EstadoDaChamada.jsx';
+import Compartilhar from './Compartilhar.jsx';
+import { linkBiblia } from './localizacao.js';
 import './versiculo.css';
 import { carregarVersiculoDoDia } from './versiculoApi.js';
 
@@ -43,6 +46,7 @@ function Espera({ texto, testId }) {
 function Cartao() {
   const { apiClient } = useServices();
   const { estado, versiculo } = useVersiculoDoDia(apiClient);
+  const referencia = versiculo && `${versiculo.book} ${versiculo.chapter}:${versiculo.versiculo}`;
 
   return (
     <div aria-live="polite" data-testid="versiculo-do-dia">
@@ -60,9 +64,17 @@ function Cartao() {
           <blockquote className="mb-2">
             <p className="mb-0 text-break">{versiculo.texto}</p>
           </blockquote>
-          <p className="mb-0 text-body-secondary text-break">
-            {`${versiculo.book} ${versiculo.chapter}:${versiculo.versiculo}`}
-          </p>
+          <p className="mb-0 text-body-secondary text-break">{referencia}</p>
+          {/* Só o versículo é anunciado; os botões ficam para quem chegar neles. */}
+          <div className="versiculo-acoes" aria-live="off">
+            <Link
+              to={linkBiblia(versiculo.book, versiculo.chapter)}
+              className="btn btn-outline-primary"
+            >
+              Ler o capítulo
+            </Link>
+            <Compartilhar texto={`${versiculo.texto} (${referencia})`} />
+          </div>
         </section>
       ) : null}
     </div>

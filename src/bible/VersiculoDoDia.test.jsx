@@ -1,6 +1,7 @@
 import { act, render, screen, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { StrictMode } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ServicesProvider } from '../shared/services.jsx';
 import { SLOW_TEXT } from '../shared/ui/EstadoDaChamada.jsx';
@@ -23,7 +24,9 @@ const responder = (resposta) => server.use(http.get(`${API}/bible/verseday`, res
 function renderizar(apiClient, { estrito = false } = {}) {
   const tela = (
     <ServicesProvider services={{ apiClient }}>
-      <VersiculoDoDia />
+      <MemoryRouter>
+        <VersiculoDoDia />
+      </MemoryRouter>
     </ServicesProvider>
   );
   return render(estrito ? <StrictMode>{tela}</StrictMode> : tela);

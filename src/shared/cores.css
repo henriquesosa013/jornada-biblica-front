@@ -3,48 +3,47 @@
 
    As cores marcadas com (paleta) são as da "Nova Paleta: Jornada Bíblica". As outras são tons
    próximos, criados para o texto ser lido com folga ou para marcar erro, que a paleta não traz.
-   O site tem um tom só, claro. `only light` impede o navegador do celular de escurecer por conta
-   própria. */
+   O site tem um tom só, escuro, seja qual for a escolha do aparelho. */
 
 :root {
-  color-scheme: only light;
+  color-scheme: dark;
 
-  --fundo: #faf5ee; /* papel marfim quente (paleta) */
-  --superficie: #ffffff; /* branco puro (paleta) */
-  --borda: #e3d9cd; /* trigo suave (paleta) */
-  --texto: #231b17; /* café escuro (paleta) */
-  --texto-secundario: #615248; /* referências (paleta) */
-  --destaque: #c25634; /* terracota intenso (paleta) */
-  --acento: #566e43; /* verde sálvia (paleta) */
+  --fundo: #1a1614; /* fundo (paleta) */
+  --superficie: #25201d; /* superfície (paleta) */
+  --borda: #332b27; /* borda (paleta) */
+  --texto: #f6f1eb; /* texto (paleta) */
+  --texto-secundario: #b8aea4; /* referências (paleta) */
+  --destaque: #d46f4d; /* terracota (paleta) */
+  --acento: #728a5c; /* verde sálvia (paleta) */
 
-  --destaque-toque: #a8472a; /* botão com o mouse em cima ou pressionado */
-  --sobre-destaque: #ffffff;
-  --destaque-texto: #8a371f; /* links e contorno do foco: 7:1 sobre o fundo */
-  --destaque-suave: #f6e6dc; /* fundo do item escolhido */
-  --neutro-suave: #f1e9de; /* mouse em cima */
-  --neutro-forte: #ede5da; /* botão desativado */
-  --contorno: #8c7b6e; /* borda de campo: 3:1 sobre o fundo */
-  --certo-texto: #36482a;
-  --certo-fundo: #e9efe2;
-  --erro: #9b1c2b;
-  --erro-texto: #7a1522;
-  --erro-fundo: #f8e4e4;
-  --sobre-acento: #ffffff;
-  --sobre-rodape: #ffffff; /* texto sobre a colina de perto */
+  --destaque-toque: #e08563; /* botão com o mouse em cima ou pressionado */
+  --sobre-destaque: #1a1614;
+  --destaque-texto: #efa98f; /* links e contorno do foco: 7:1 sobre o fundo */
+  --destaque-suave: #3d2a22; /* fundo do item escolhido */
+  --neutro-suave: #2c2622; /* mouse em cima */
+  --neutro-forte: #332b27; /* botão desativado */
+  --contorno: #8a7d73; /* borda de campo: 3:1 sobre o fundo */
+  --certo-texto: #c3d4b3;
+  --certo-fundo: #28301f;
+  --erro: #f2a0a6;
+  --erro-texto: #f5bfc2;
+  --erro-fundo: #3b2022;
+  --sobre-acento: #1a1614;
+  --sobre-rodape: #f6f1eb; /* texto sobre a colina de perto */
 
-  /* Marcas de versículo: claras, para o texto e o número continuarem fáceis de ler. */
-  --marca-amarelo: #fbeab0;
-  --marca-verde: #dce9cb;
-  --marca-rosa: #f8dcd2;
-  --marca-azul: #d8e6ee;
+  /* Marcas de versículo: fundas, para o texto claro e o número continuarem fáceis de ler. */
+  --marca-amarelo: #5a4716;
+  --marca-verde: #35492a;
+  --marca-rosa: #63352b;
+  --marca-azul: #2b4557;
 
-  /* Cena da página inicial: amanhecer. */
-  --ceu: #f8e2cd;
-  --astro: #e2834f;
-  --colina-longe: #cfc79c;
-  --colina-meio: #93a675;
-  --colina-perto: #566e43;
-  --arvore: #3f5431;
-  --caminho: #f6e9d6;
-  --figura: #3a2a22;
+  /* Cena da página inicial: noite de lua. */
+  --ceu: #2b2325;
+  --astro: #f0dcc0;
+  --colina-longe: #4a4636;
+  --colina-meio: #3a4530;
+  --colina-perto: #2a3322;
+  --arvore: #1e2618;
+  --caminho: #8a7159;
+  --figura: #f6e6d2;
 }

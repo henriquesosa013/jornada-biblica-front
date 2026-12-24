@@ -201,7 +201,7 @@ describe('contraste do tema (NFR4.1)', () => {
   });
 
   it('o site tem um tom só, em qualquer aparelho', () => {
-    expect(read('shared/cores.css')).toMatch(/color-scheme: only light;/);
+    expect(read('shared/cores.css')).toMatch(/color-scheme: dark;/);
     expect(read('shared/cores.css')).not.toMatch(/light-dark|prefers-color-scheme/);
   });
 

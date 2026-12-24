@@ -111,6 +111,10 @@
   height: 23rem;
 }
 
+.cena-estrelas {
+  fill: var(--astro);
+}
+
 .cena-halo {
   fill: var(--astro);
   opacity: 0.25;
@@ -145,6 +149,15 @@
   stroke: var(--figura);
   stroke-width: 3;
   stroke-linecap: round;
+}
+
+.cena-luz,
+.cena-lampada {
+  fill: var(--destaque-toque);
+}
+
+.cena-luz {
+  opacity: 0.22;
 }
 
 /* Progresso e continuar ---------------------------------------------------------------------- */
@@ -244,11 +257,11 @@
 }
 
 .inicio-leitura .barra-progresso::-webkit-progress-value {
-  background-color: var(--sobre-acento);
+  background-color: var(--sobre-rodape);
 }
 
 .inicio-leitura .barra-progresso::-moz-progress-bar {
-  background-color: var(--sobre-acento);
+  background-color: var(--sobre-rodape);
 }
 
 .btn-claro {

@@ -1,6 +1,6 @@
 /**
- * Cena da abertura: o caminho, as colinas e quem caminha ao amanhecer. É só desenho: fica escondida
- * do leitor de tela. As colinas passam dos dois lados do desenho, para preencher telas largas. As cores vêm de cores.css e o movimento, de home.css.
+ * Cena da abertura: o caminho, as colinas e quem caminha à noite, com lua, estrelas e lâmpada
+ * ("Lâmpada para os meus pés", Salmos 119:105). É só desenho: fica escondida do leitor de tela. As colinas passam dos dois lados do desenho, para preencher telas largas. As cores vêm de cores.css e o movimento, de home.css.
  */
 export default function Cena() {
   return (
@@ -12,6 +12,27 @@ export default function Cena() {
       focusable="false"
       data-testid="inicio-cena"
     >
+      <g className="cena-estrelas">
+        {[
+          [-330, 60, 2],
+          [-240, 150, 1.6],
+          [-130, 40, 2.4],
+          [-60, 120, 1.6],
+          [610, 70, 2],
+          [690, 128, 1.6],
+          [742, 52, 2.4],
+          [806, 104, 1.6],
+          [980, 176, 1.6],
+          [1010, 58, 2],
+          [1062, 132, 2.4],
+          [1104, 74, 1.6],
+          [1210, 110, 2],
+          [1300, 46, 1.6],
+          [1390, 140, 2.4],
+        ].map(([x, y, r]) => (
+          <circle key={x} cx={x} cy={y} r={r} />
+        ))}
+      </g>
       <g className="cena-astro">
         <circle className="cena-halo" cx="905" cy="142" r="98" />
         <circle className="cena-disco" cx="905" cy="142" r="60" />
@@ -43,9 +64,11 @@ export default function Cena() {
           <ellipse cx="-222" cy="406" rx="10" ry="32" />
         </g>
         <g className="cena-pessoa">
+          <circle className="cena-luz" cx="840" cy="392" r="46" />
           <path d="M868 356q9 0 11 11l7 41h-36l7-41q2-11 11-11Z" />
           <circle cx="868" cy="347" r="8.5" />
           <path className="cena-cajado" d="M846 356V410" />
+          <circle className="cena-lampada" cx="846" cy="372" r="5" />
         </g>
       </g>
     </svg>

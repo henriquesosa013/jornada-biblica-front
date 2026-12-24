@@ -4,6 +4,7 @@ import EstadoDaChamada from '../shared/ui/EstadoDaChamada.jsx';
 import { guardarLetra, lerLetra } from './letraGuardada.js';
 import NavegacaoCapitulo from './NavegacaoCapitulo.jsx';
 import TamanhoDaLetra from './TamanhoDaLetra.jsx';
+import Versiculos from './Versiculos.jsx';
 
 /**
  * Coluna Texto: cabeçalho "<livro> <n>", versículos e navegação de capítulo. Com capítulo no
@@ -66,16 +67,12 @@ export default function ColunaTexto({
               onRetry={onRetry}
               emptyText="Nenhum versículo encontrado para este capítulo."
             >
-              {versiculos.map((versiculo, indice) => (
-                <p
-                  key={`${versiculo.versiculo}-${indice}`}
-                  className="bible-verse"
-                  data-testid="versiculo"
-                >
-                  <span className="bible-verse-number">{versiculo.versiculo}</span>{' '}
-                  <span>{versiculo.texto}</span>
-                </p>
-              ))}
+              <Versiculos
+                key={`${livro}|${capitulo}`}
+                livro={livro}
+                capitulo={capitulo}
+                versiculos={versiculos}
+              />
             </EstadoDaChamada>
           </div>
           <NavegacaoCapitulo

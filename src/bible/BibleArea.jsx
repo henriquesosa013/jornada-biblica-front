@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useServices } from '../shared/services.jsx';
 import { carregarCapitulos, carregarLivros, carregarVersiculos } from './bibleApi.js';
 import './bible.css';
@@ -26,7 +26,7 @@ function passoAtual(livro, capitulo) {
 export default function BibleArea() {
   const { apiClient } = useServices();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const { livro, capitulo } = lerLocalizacaoBiblia(restanteDoCaminho(pathname));
 
   // Chaves em texto: Livros carrega uma vez; Capítulos depende do livro; Texto, do livro e do
@@ -43,6 +43,12 @@ export default function BibleArea() {
   useEffect(() => {
     if (abriu) guardarLeitura({ livro, capitulo });
   }, [abriu, livro, capitulo]);
+
+  // `#v5`, dos links de "Meus versículos": mostra o versículo no meio da tela.
+  useEffect(() => {
+    if (abriu && hash)
+      document.getElementById(hash.slice(1))?.scrollIntoView?.({ block: 'center' });
+  }, [abriu, hash]);
 
   // Foco no cabeçalho do texto só quando a troca veio dos botões "anterior" e "próximo"
   // (NFR4.2): escolher pela grade ou pela lista não tira a pessoa de onde ela está.
@@ -85,7 +91,12 @@ export default function BibleArea() {
 
   return (
     <section aria-labelledby="titulo-biblia" data-testid="tela-biblia">
-      <h1 id="titulo-biblia">Bíblia</h1>
+      <div className="bible-topo">
+        <h1 id="titulo-biblia">Bíblia</h1>
+        <Link to="/meus-versiculos" className="link-toque" data-testid="meus-versiculos">
+          Meus versículos
+        </Link>
+      </div>
       <div className="bible-grid" data-passo={passo}>
         <ColunaLivros
           estado={livros.estado}

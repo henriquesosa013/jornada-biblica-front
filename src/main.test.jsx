@@ -188,6 +188,7 @@ describe('contraste do tema (NFR4.1)', () => {
       ['--texto', '--ceu'],
       ['--texto', '--destaque-suave'],
       ['--texto', '--certo-fundo'],
+      ...['amarelo', 'verde', 'rosa', 'azul'].map((m) => ['--texto', `--marca-${m}`]),
     ]) {
       expect(contrast(cor[texto], cor[fundo]), `${texto} em ${fundo}`).toBeGreaterThanOrEqual(6.5);
     }

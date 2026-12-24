@@ -171,12 +171,123 @@
   transform: none;
 }
 
+.bible-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+}
+
+/* O versículo inteiro é a área de toque. As margens de fora compensam o espaço de dentro: o texto
+   continua alinhado com o título. */
 .bible-verse {
-  margin-bottom: 0.75rem;
+  margin: 0 -0.5rem 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--tempo-toque) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bible-verse:not([data-cor]):hover {
+    background-color: var(--neutro-suave);
+  }
+}
+
+.bible-verse[data-aberto] {
+  box-shadow: inset 0 0 0 2px var(--contorno);
+}
+
+[data-cor='amarelo'] {
+  background-color: var(--marca-amarelo);
+}
+
+[data-cor='verde'] {
+  background-color: var(--marca-verde);
+}
+
+[data-cor='rosa'] {
+  background-color: var(--marca-rosa);
+}
+
+[data-cor='azul'] {
+  background-color: var(--marca-azul);
+}
+
+.bible-guardado {
+  margin-left: 0.375rem;
+  color: var(--destaque-texto);
+  font-size: 1rem;
+}
+
+.bible-verses .versiculo-dica {
+  font-family: var(--bs-body-font-family);
+  line-height: 1.5;
+}
+
+.versiculo-opcoes {
+  display: grid;
+  gap: 1rem;
+  margin: 0.5rem -0.5rem 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 1rem;
+  background-color: var(--superficie);
+  font-family: var(--bs-body-font-family);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.versiculo-opcoes [role='status']:empty {
+  display: none;
+}
+
+.versiculo-cores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.versiculo-cor {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid var(--contorno);
+  border-radius: 50%;
+  color: var(--texto);
+  font-weight: 700;
+  touch-action: manipulation;
+  transition: transform var(--tempo-toque) var(--saida-suave);
+}
+
+.versiculo-cor:active {
+  transform: scale(0.94);
+}
+
+.versiculo-cor[aria-pressed='true'] {
+  border: 3px solid var(--texto);
+}
+
+.meu-versiculo {
+  margin: 0 0 0.5rem;
+  border-radius: 0.5rem;
+  font-family: var(--letra-leitura);
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.meu-versiculo[data-cor] {
+  padding: 0.75rem 1rem;
 }
 
 .bible-verse-number {
   margin-right: 0.125rem;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--bs-secondary-color);
   font-family: var(--bs-body-font-family);
   font-size: 1rem;
@@ -191,5 +302,11 @@
   .bible-nav .btn {
     flex: 1;
     padding-inline: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .versiculo-cor:active {
+    transform: none;
   }
 }

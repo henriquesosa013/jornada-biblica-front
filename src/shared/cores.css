@@ -32,6 +32,12 @@
   --sobre-acento: #ffffff;
   --sobre-rodape: #ffffff; /* texto sobre a colina de perto */
 
+  /* Marcas de versículo: claras, para o texto e o número continuarem fáceis de ler. */
+  --marca-amarelo: #fbeab0;
+  --marca-verde: #dce9cb;
+  --marca-rosa: #f8dcd2;
+  --marca-azul: #d8e6ee;
+
   /* Cena da página inicial: amanhecer. */
   --ceu: #f8e2cd;
   --astro: #e2834f;

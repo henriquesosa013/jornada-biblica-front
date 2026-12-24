@@ -20,6 +20,7 @@ import Avisos from '../avisos/Avisos.jsx';
 import Batalha from '../batalhas/Batalha.jsx';
 import Batalhas from '../batalhas/Batalhas.jsx';
 import BibleArea from '../bible/BibleArea.jsx';
+import MeusVersiculos from '../bible/MeusVersiculos.jsx';
 import Duvidas from '../duvidas/Duvidas.jsx';
 import Feed from '../feed/Feed.jsx';
 import Painel from '../painel/Painel.jsx';
@@ -35,6 +36,15 @@ export const areas = [
     requiresLogin: false,
     guestOnly: false,
     component: BibleArea,
+  },
+  {
+    id: 'versiculos',
+    label: 'Meus versículos',
+    path: '/meus-versiculos',
+    inMenu: false,
+    requiresLogin: false,
+    guestOnly: false,
+    component: MeusVersiculos,
   },
   {
     id: 'quiz',

@@ -741,17 +741,10 @@ main:focus {
   background-color: var(--colina-perto);
 }
 
-.rodape-conteudo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-}
-
 .rodape blockquote {
-  max-width: 32rem;
-  margin: 0;
+  max-width: 36rem;
+  margin: 0 auto;
+  text-align: center;
 }
 
 .rodape blockquote p {
@@ -764,40 +757,4 @@ main:focus {
 .rodape cite {
   font-size: 1rem;
   font-style: normal;
-}
-
-.aparencia legend {
-  float: none;
-  width: auto;
-  margin-bottom: 0.5rem;
-  font-size: 1rem;
-}
-
-.aparencia-opcoes {
-  display: inline-flex;
-  border: 1px solid var(--sobre-rodape);
-  border-radius: 0.5rem;
-}
-
-.aparencia label {
-  display: grid;
-  place-items: center;
-  min-height: 2.875rem;
-  padding-inline: 0.875rem;
-  border-radius: 0.4375rem;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: background-color var(--tempo-toque) ease;
-}
-
-/* O escolhido inverte as cores: a diferença não depende de matiz. */
-.aparencia label:has(input:checked) {
-  color: var(--colina-perto);
-  background-color: var(--sobre-rodape);
-  font-weight: 700;
-}
-
-.aparencia label:has(input:focus-visible) {
-  outline: 3px solid var(--sobre-rodape);
-  outline-offset: 3px;
 }

@@ -69,11 +69,6 @@
   }
 }
 
-/* Estrelas e lâmpada só existem de noite. */
-.cena-estrelas {
-  fill: light-dark(transparent, var(--astro));
-}
-
 .cena-halo {
   fill: var(--astro);
   opacity: 0.25;
@@ -108,15 +103,6 @@
   stroke: var(--figura);
   stroke-width: 3;
   stroke-linecap: round;
-}
-
-.cena-luz,
-.cena-lampada {
-  fill: light-dark(transparent, var(--destaque-toque));
-}
-
-.cena-luz {
-  opacity: 0.22;
 }
 
 /* Progresso e continuar ---------------------------------------------------------------------- */

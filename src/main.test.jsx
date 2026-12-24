@@ -58,14 +58,7 @@ describe('contraste do tema (NFR4.1)', () => {
       .replace(/@import[^;]*;/g, '');
   const bootstrapCss = read('../node_modules/bootstrap/dist/css/bootstrap.css');
   const themeCss = read('shared/theme.css');
-  // Cada cor vem como light-dark(claro, escuro).
-  const cores = Object.entries(declarationsOf(read('shared/cores.css'), ':root'))
-    .map(([nome, valor]) => [nome, valor.match(/^light-dark\((#\w+), (#\w+)\)$/)])
-    .filter(([, par]) => par);
-  const paletas = {
-    claro: Object.fromEntries(cores.map(([nome, par]) => [nome, par[1]])),
-    escuro: Object.fromEntries(cores.map(([nome, par]) => [nome, par[2]])),
-  };
+  const paleta = declarationsOf(read('shared/cores.css'), ':root');
 
   // Só aceita o seletor idêntico ao do Bootstrap, para a troca ter a mesma especificidade.
   function declarationsOf(css, selector) {
@@ -80,13 +73,13 @@ describe('contraste do tema (NFR4.1)', () => {
     return declarations;
   }
 
-  function effectiveValue(selector, name, modo) {
+  function effectiveValue(selector, name) {
     const valor = {
       ...declarationsOf(bootstrapCss, selector),
       ...declarationsOf(themeCss, selector),
     }[name];
     const cor = valor?.match(/^var\((--[\w-]+)\)$/)?.[1];
-    return cor ? paletas[modo][cor] : valor;
+    return cor ? paleta[cor] : valor;
   }
 
   function parseColor(text) {
@@ -163,19 +156,16 @@ describe('contraste do tema (NFR4.1)', () => {
     ['aviso', ['.alert-info', '--bs-alert-color'], ['.alert-info', '--bs-alert-bg'], 7],
   ];
 
-  it.each(['claro', 'escuro'].flatMap((modo) => casos.map((caso) => [modo, ...caso])))(
-    'modo %s: %s',
-    (modo, _nome, text, background, minimo) => {
-      expect(
-        contrast(effectiveValue(...text, modo), effectiveValue(...background, modo)),
-      ).toBeGreaterThanOrEqual(minimo);
-    },
-  );
+  it.each(casos)('%s', (_nome, text, background, minimo) => {
+    expect(contrast(effectiveValue(...text), effectiveValue(...background))).toBeGreaterThanOrEqual(
+      minimo,
+    );
+  });
 
   // O terracota da paleta com branco fica em 4,49:1. Vale porque a letra do botão é grande para a
   // WCAG (pelo menos 18,66 px em negrito), que pede 3:1.
-  it.each(['claro', 'escuro'])('modo %s: botão principal, com letra grande', (modo) => {
-    const cores = ['--bs-btn-color', '--bs-btn-bg'].map((n) => effectiveValue(principal, n, modo));
+  it('botão principal, com letra grande', () => {
+    const cores = ['--bs-btn-color', '--bs-btn-bg'].map((n) => effectiveValue(principal, n));
     const { '--bs-btn-font-size': tamanho, '--bs-btn-font-weight': peso } = declarationsOf(
       themeCss,
       '.btn',
@@ -185,8 +175,8 @@ describe('contraste do tema (NFR4.1)', () => {
     expect(Number(peso)).toBeGreaterThanOrEqual(700);
   });
 
-  it.each(['claro', 'escuro'])('modo %s: links e estados do quiz', (modo) => {
-    const cor = paletas[modo];
+  it('links e estados do quiz', () => {
+    const cor = paleta;
     for (const [texto, fundo] of [
       ['--destaque-texto', '--fundo'],
       ['--destaque-texto', '--destaque-suave'],
@@ -207,6 +197,11 @@ describe('contraste do tema (NFR4.1)', () => {
     expect(contrast(cor['--sobre-rodape'], cor['--colina-perto'])).toBeGreaterThanOrEqual(4.5);
     // Borda de campo e de alternativa.
     expect(contrast(cor['--contorno'], cor['--fundo'])).toBeGreaterThanOrEqual(3);
+  });
+
+  it('o site tem um tom só, em qualquer aparelho', () => {
+    expect(read('shared/cores.css')).toMatch(/color-scheme: only light;/);
+    expect(read('shared/cores.css')).not.toMatch(/light-dark|prefers-color-scheme/);
   });
 
   it('cores só são escritas na paleta', () => {

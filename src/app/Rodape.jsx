@@ -1,7 +1,6 @@
 import { Container } from 'react-bootstrap';
-import Aparencia from './Aparencia.jsx';
 
-/** Fim de todas as telas: as colinas da página inicial, um versículo e a escolha de aparência. */
+/** Fim de todas as telas: as colinas da página inicial e um versículo. */
 export default function Rodape() {
   return (
     <footer className="rodape" data-testid="rodape">
@@ -23,7 +22,6 @@ export default function Rodape() {
             </p>
             <cite>Salmos 119:105</cite>
           </blockquote>
-          <Aparencia />
         </Container>
       </div>
     </footer>

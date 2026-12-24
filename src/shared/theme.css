@@ -714,6 +714,90 @@ input[type='file']:focus-visible + label {
   }
 }
 
+/* A abertura da página inicial vai de borda a borda; a barra de rolagem não pode criar sobra. */
+#root {
+  overflow-x: clip;
+}
+
+.lateral,
+.ramo {
+  display: none;
+}
+
+@media (min-width: 62em) {
+  .com-lateral {
+    display: grid;
+    grid-template-columns: minmax(0, 40rem) minmax(16rem, 1fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .com-lateral > .tela-estreita {
+    margin-inline: 0;
+  }
+
+  .lateral {
+    display: block;
+    position: sticky;
+    top: 6.5rem;
+  }
+}
+
+/* Ramos nas margens: acompanham a rolagem no pé da janela e ficam atrás de tudo. */
+.pagina {
+  position: relative;
+  z-index: 0;
+}
+
+@media (min-width: 82em) {
+  .ramo {
+    --largura: calc((100vw - 1140px) / 2 - 1.5rem);
+    display: block;
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: -3rem; /* o pé do ramo entra atrás das colinas do rodapé */
+    right: 100%;
+    width: var(--largura);
+    pointer-events: none;
+  }
+
+  .ramo-direita {
+    right: auto;
+    left: 100%;
+    transform: scaleX(-1);
+  }
+
+  .ramo svg {
+    --desenho: min(var(--largura), 13rem);
+    display: block;
+    position: sticky;
+    top: calc(100vh - var(--desenho) * 3.375);
+    width: var(--desenho);
+    margin-inline: auto;
+  }
+}
+
+.ramo-galho {
+  fill: none;
+  stroke: var(--colina-meio);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ramo-folha {
+  fill: var(--colina-meio);
+}
+
+.ramo-folha-clara {
+  fill: var(--colina-longe);
+}
+
+.ramo-azeitona {
+  fill: var(--acento);
+}
+
 /* NFR4.2: foco visível em todos os elementos que recebem foco pelo teclado. Depois de um clique
    ou toque, o foco posto por programa em um título não desenha contorno. */
 :focus-visible {
@@ -757,6 +841,11 @@ main:focus {
 
 #root > .pagina {
   flex: 1 0 auto;
+}
+
+.rodape {
+  position: relative;
+  z-index: 1;
 }
 
 .rodape-colinas {

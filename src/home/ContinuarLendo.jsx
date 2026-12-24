@@ -33,7 +33,7 @@ export default function ContinuarLendo() {
           <p className="mb-0">{`${doLivro.lidos.length} de ${doLivro.total} capítulos lidos`}</p>
         </div>
       ) : null}
-      {capitulos > 0 ? (
+      {capitulos > (doLivro?.lidos.length ?? 0) || dias > 1 ? (
         <p data-testid="resumo-leitura">
           {capitulos === 1 ? '1 capítulo lido ao todo' : `${capitulos} capítulos lidos ao todo`}
           {dias > 1 ? ` e ${dias} dias seguidos de leitura` : ''}

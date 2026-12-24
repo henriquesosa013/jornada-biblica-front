@@ -1,16 +1,20 @@
 /* Página inicial: a única tela com cena, cor cheia e entrada em sequência. Importado por
    src/app/Home.jsx. Cores em cores.css. */
 
-.inicio {
+.inicio,
+.painel-cena {
   --tempo-astro: 600ms;
   --tempo-colina: 450ms;
   --tempo-secao: 320ms;
+}
 
+.inicio {
   display: grid;
   gap: 3rem;
 }
 
-.inicio h2 {
+.inicio h2,
+.lateral h2 {
   margin-bottom: 1.25rem;
   font-family: var(--letra-leitura);
   font-size: 1.5rem;
@@ -22,7 +26,9 @@
 .abertura {
   position: relative;
   overflow: hidden;
-  border-radius: 1.25rem;
+  /* De ponta a ponta da janela, encostada no menu; o texto continua alinhado com o resto. */
+  margin: -1.5rem calc(50% - 50vw) 0;
+  padding-inline: calc(50vw - 50%);
   background-color: var(--ceu);
 }
 
@@ -30,7 +36,7 @@
 .abertura-texto {
   position: relative;
   z-index: 1;
-  padding: 1.75rem 1.25rem 0;
+  padding-top: 2rem;
 }
 
 .abertura h1 {
@@ -50,23 +56,59 @@
 /* Em `em`, como na Bíblia: com letra muito grande, o texto e a cena ficam um embaixo do outro. */
 @media (min-width: 62em) {
   .abertura {
-    min-height: 28rem;
+    min-height: 34rem;
   }
 
   .abertura-texto {
     max-width: 34rem;
-    padding: 3.5rem 0 11rem 3.5rem;
+    padding: 5rem 0 12rem;
   }
 
   .abertura h1 {
     font-size: 3.5rem;
   }
 
+  /* No tamanho do desenho e no centro: as colinas que sobram dos lados chegam às bordas. */
   .cena {
     position: absolute;
-    inset: 0;
-    height: 100%;
+    bottom: 0;
+    left: calc(50% - 39rem);
+    width: 78rem;
+    height: 30.65rem;
   }
+}
+
+@media (min-width: 768px) {
+  .abertura {
+    margin-top: -3rem;
+  }
+}
+
+/* Ao lado das telas de uma coluna (ComLateral.jsx) ---------------------------------------------- */
+
+.painel-cena {
+  position: relative;
+  overflow: hidden;
+  min-height: 34rem;
+  padding: 2rem 1.75rem;
+  border-radius: 1.25rem;
+  background-color: var(--ceu);
+}
+
+.painel-cena-titulo {
+  margin-bottom: 0.5rem;
+  font-family: var(--letra-leitura);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.painel-cena .cena {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 23rem;
 }
 
 .cena-halo {

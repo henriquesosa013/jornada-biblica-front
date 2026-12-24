@@ -3,9 +3,11 @@ import { Container } from 'react-bootstrap';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import ErrorBoundary from '../shared/ui/ErrorBoundary.jsx';
 import { useServices } from '../shared/services.jsx';
+import ComLateral from './ComLateral.jsx';
 import Home from './Home.jsx';
 import NavBar from './NavBar.jsx';
 import ProtectedRoute, { GuestOnly } from './ProtectedRoute.jsx';
+import Ramos from './Ramos.jsx';
 import Rodape from './Rodape.jsx';
 import { areaDe, areas } from './areas.js';
 import { useTituloDaAba } from './useTituloDaAba.js';
@@ -46,6 +48,7 @@ function useSessionTransitions() {
 function wrap(area) {
   const Screen = area.component;
   let element = <Screen />;
+  if (area.lateral) element = <ComLateral area={area.id}>{element}</ComLateral>;
   if (area.requiresLogin) element = <ProtectedRoute>{element}</ProtectedRoute>;
   if (area.guestOnly) element = <GuestOnly>{element}</GuestOnly>;
   // Uma proteção por área, com `key` própria: um erro em uma área não leva as outras junto e o
@@ -88,6 +91,7 @@ export default function AppShell() {
           ))}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <Ramos />
       </Container>
       <Rodape />
     </>

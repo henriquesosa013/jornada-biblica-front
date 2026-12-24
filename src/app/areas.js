@@ -3,6 +3,7 @@
 // acrescentam entradas) sem mexer no AppShell nem no menu.
 //
 //   requiresLogin: tela protegida; o item de menu só aparece com sessão
+//   lateral:       no computador, a tela ganha companhia ao lado (ComLateral)
 //   guestOnly:     tela só para quem não entrou; o item de menu só aparece sem sessão
 //   (nenhum dos dois: aberta a todos)
 //   routePath:     (opcional) rota da área quando ela aceita subcaminhos, por exemplo
@@ -39,6 +40,7 @@ export const areas = [
   },
   {
     id: 'versiculos',
+    lateral: true,
     label: 'Meus versículos',
     path: '/meus-versiculos',
     inMenu: false,
@@ -48,6 +50,7 @@ export const areas = [
   },
   {
     id: 'quiz',
+    lateral: true,
     label: 'Quiz',
     path: '/quiz',
     requiresLogin: true,
@@ -57,6 +60,7 @@ export const areas = [
   // Comunidade: um item do menu para quatro telas, ligadas entre si por AbasDaComunidade.
   {
     id: 'feed',
+    lateral: true,
     label: 'Comunidade',
     path: '/feed',
     group: ['/feed', '/amigos', '/batalhas', '/ranking'],
@@ -66,6 +70,7 @@ export const areas = [
   },
   {
     id: 'amigos',
+    lateral: true,
     label: 'Amigos',
     path: '/amigos',
     inMenu: false,
@@ -75,6 +80,7 @@ export const areas = [
   },
   {
     id: 'batalhas',
+    lateral: true,
     label: 'Batalhas',
     path: '/batalhas',
     inMenu: false,
@@ -84,6 +90,7 @@ export const areas = [
   },
   {
     id: 'batalha',
+    lateral: true,
     label: 'Batalha',
     path: '/batalhas/:id',
     inMenu: false,
@@ -93,6 +100,7 @@ export const areas = [
   },
   {
     id: 'ranking',
+    lateral: true,
     label: 'Ranking',
     path: '/ranking',
     inMenu: false,
@@ -102,6 +110,7 @@ export const areas = [
   },
   {
     id: 'duvidas',
+    lateral: true,
     label: 'Dúvidas',
     path: '/duvidas',
     requiresLogin: true,
@@ -110,6 +119,7 @@ export const areas = [
   },
   {
     id: 'avisos',
+    lateral: true,
     label: 'Avisos',
     path: '/avisos',
     requiresLogin: true,
@@ -128,6 +138,7 @@ export const areas = [
   },
   {
     id: 'perfil',
+    lateral: true,
     label: 'Perfil',
     path: '/perfil',
     requiresLogin: true,
@@ -136,6 +147,7 @@ export const areas = [
   },
   {
     id: 'entrar',
+    lateral: true,
     label: 'Entrar',
     path: '/entrar',
     requiresLogin: false,
@@ -144,6 +156,7 @@ export const areas = [
   },
   {
     id: 'criar-conta',
+    lateral: true,
     label: 'Criar conta',
     path: '/criar-conta',
     requiresLogin: false,

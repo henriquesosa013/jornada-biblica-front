@@ -1,0 +1,33 @@
+{
+  "stage": "nfr-design",
+  "unit": "u3-quiz",
+  "upstream_ids": ["NFR1.1", "NFR1.2", "NFR1.3", "NFR1.4", "NFR2.1", "NFR3.1", "NFR3.2", "NFR4.1", "NFR4.2", "NFR4.3", "NFR4.4", "NFR5.1", "NFR5.2", "NFR5.3", "NFR5.4", "NFR5.5", "NFR5.6", "NFR5.7", "NFR5.8", "NFR5.9", "NFR5.10", "NFR6.1", "NFR7.1", "NFR7.2", "NFR7.3", "NFR8.1"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "performance-design: avisos do ApiClient por chamada e indicador no botão" },
+    { "id": "NFR1.2", "status": "OK", "target": "performance-design: aviso de demora por lugar, abaixo do botão no envio" },
+    { "id": "NFR1.3", "status": "OK", "target": "performance-design: limite de 60 s do ApiClient e Tentar de novo por chamada" },
+    { "id": "NFR1.4", "status": "OK", "target": "performance-design: trava por referência e número de rodada e posição nas ações" },
+    { "id": "NFR2.1", "status": "OK", "target": "performance-design: só recursos padrão do navegador" },
+    { "id": "NFR3.1", "status": "OK", "target": "performance-design: cartão central com quebra de linha" },
+    { "id": "NFR3.2", "status": "OK", "target": "performance-design: contêiner de 1140 px do tema" },
+    { "id": "NFR4.1", "status": "OK", "target": "performance-design: cores sólidas em quiz.css" },
+    { "id": "NFR4.2", "status": "OK", "target": "performance-design: tabela de destinos de foco" },
+    { "id": "NFR4.3", "status": "OK", "target": "performance-design: fieldset com legenda, progress com nome e caixa role status" },
+    { "id": "NFR4.4", "status": "OK", "target": "herdado do AppShell da u1-conta" },
+    { "id": "NFR5.1", "status": "OK", "target": "security-design: nada gravado nem escrito em console" },
+    { "id": "NFR5.2", "status": "OK", "target": "security-design: a área usa só o apiClient, com teste de código" },
+    { "id": "NFR5.3", "status": "OK", "target": "security-design: recusa de outra origem no ApiClient" },
+    { "id": "NFR5.4", "status": "OK", "target": "security-design: session-expired sem ação na área" },
+    { "id": "NFR5.5", "status": "OK", "target": "security-design: regra de HTTPS do ApiClient" },
+    { "id": "NFR5.6", "status": "OK", "target": "security-design: texto do React e react/no-danger" },
+    { "id": "NFR5.7", "status": "OK", "target": "security-design: sem recurso externo, progress nativo" },
+    { "id": "NFR5.8", "status": "OK", "target": "security-design: sem dependência nova" },
+    { "id": "NFR5.9", "status": "OK", "target": "security-design: corpo do envio só com _id recebido e índice clicado" },
+    { "id": "NFR5.10", "status": "OK", "target": "security-design e performance-design: envio único" },
+    { "id": "NFR6.1", "status": "OK", "target": "security-design: endereço só pelo ApiClient" },
+    { "id": "NFR7.1", "status": "OK", "target": "security-design: testes do redutor, do quizApi e dos fluxos Q1 a Q6" },
+    { "id": "NFR7.2", "status": "OK", "target": "security-design: piso de 80% já configurado" },
+    { "id": "NFR7.3", "status": "OK", "target": "security-design: npm run verify" },
+    { "id": "NFR8.1", "status": "OK", "target": "security-design: publicação herdada da u1-conta" }
+  ]
+}

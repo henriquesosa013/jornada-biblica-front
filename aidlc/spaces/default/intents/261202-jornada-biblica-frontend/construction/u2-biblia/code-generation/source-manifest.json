@@ -1,0 +1,27 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-biblia",
+  "version": 1,
+  "writes": [
+    { "path": "src/bible/BibleArea.jsx" },
+    { "path": "src/bible/ColunaLivros.jsx" },
+    { "path": "src/bible/ColunaCapitulos.jsx" },
+    { "path": "src/bible/ColunaTexto.jsx" },
+    { "path": "src/bible/NavegacaoCapitulo.jsx" },
+    { "path": "src/bible/bible.css" },
+    { "path": "src/bible/bibleApi.js" },
+    { "path": "src/bible/localizacao.js" },
+    { "path": "src/bible/useApiList.js" },
+    { "path": "src/bible/BibleArea.test.jsx" },
+    { "path": "src/bible/Colunas.test.jsx" },
+    { "path": "src/bible/NavegacaoCapitulo.test.jsx" },
+    { "path": "src/bible/bibleApi.test.js" },
+    { "path": "src/bible/localizacao.test.jsx" },
+    { "path": "src/bible/useApiList.test.jsx" },
+    { "path": "src/bible/BibliaProvisoria.jsx" },
+    { "path": "src/app/areas.js" },
+    { "path": "src/app/AppShell.jsx" },
+    { "path": "src/app/AppShell.test.jsx" },
+    { "path": "src/test/server.js" }
+  ]
+}

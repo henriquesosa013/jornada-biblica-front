@@ -1,0 +1,64 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-extras",
+  "upstream_ids": [
+    "AC4.1.1",
+    "AC4.1.2",
+    "AC5.1.1",
+    "AC5.1.2",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR1.4",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR5.3",
+    "NFR5.4",
+    "NFR5.5",
+    "NFR5.6",
+    "NFR5.7",
+    "NFR5.8",
+    "NFR5.9"
+  ],
+  "coverage": [
+    { "id": "AC4.1.1", "status": "OK", "target": "src/bible/VersiculoDoDia.test.jsx" },
+    { "id": "AC4.1.2", "status": "OK", "target": "src/app/extras.integration.test.jsx" },
+    { "id": "AC5.1.1", "status": "OK", "target": "src/account/Perfil.test.jsx" },
+    { "id": "AC5.1.2", "status": "OK", "target": "src/app/extras.integration.test.jsx" },
+    { "id": "NFR1.1", "status": "OK", "target": "src/bible/VersiculoDoDia.test.jsx" },
+    { "id": "NFR1.2", "status": "OK", "target": "src/account/Perfil.test.jsx" },
+    { "id": "NFR1.3", "status": "OK", "target": "src/bible/VersiculoDoDia.test.jsx" },
+    { "id": "NFR1.4", "status": "OK", "target": "src/bible/VersiculoDoDia.test.jsx" },
+    {
+      "id": "NFR2.1",
+      "status": "N/A",
+      "target": "Verificação manual em Chrome, Edge e Firefox; o alvo de compilação é da u1-conta e não mudou."
+    },
+    { "id": "NFR3.1", "status": "OK", "target": "src/bible/versiculo.css" },
+    {
+      "id": "NFR4.1",
+      "status": "N/A",
+      "target": "Só cores do tema da u1-conta, sem cor nova; o contraste é conferido à mão com o Lighthouse."
+    },
+    { "id": "NFR4.2", "status": "OK", "target": "src/account/Perfil.test.jsx" },
+    { "id": "NFR4.3", "status": "OK", "target": "src/bible/VersiculoDoDia.test.jsx" },
+    { "id": "NFR5.1", "status": "OK", "target": "src/account/Perfil.test.jsx" },
+    { "id": "NFR5.2", "status": "OK", "target": "src/app/extras.integration.test.jsx" },
+    { "id": "NFR5.3", "status": "OK", "target": "src/bible/versiculoApi.test.js" },
+    { "id": "NFR5.4", "status": "OK", "target": "src/app/extras.integration.test.jsx" },
+    { "id": "NFR5.5", "status": "OK", "target": "src/shared/apiClient.test.js" },
+    { "id": "NFR5.6", "status": "OK", "target": "src/account/Perfil.test.jsx" },
+    { "id": "NFR5.7", "status": "OK", "target": "build/check-build.js" },
+    {
+      "id": "NFR5.8",
+      "status": "N/A",
+      "target": "Nenhuma dependência nova: package.json e package-lock.json não foram alterados."
+    },
+    { "id": "NFR5.9", "status": "OK", "target": "src/account/perfilApi.test.js" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "stage": "functional-design",
+  "unit": "u4-extras",
+  "upstream_ids": ["AC4.1.1", "AC4.1.2", "AC5.1.1", "AC5.1.2"],
+  "coverage": [
+    { "id": "AC4.1.1", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC4.1.2", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC5.1.1", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC5.1.2", "status": "OK", "target": "functional-spec.md" }
+  ]
+}

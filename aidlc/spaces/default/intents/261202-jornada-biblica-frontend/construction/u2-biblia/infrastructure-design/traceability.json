@@ -1,0 +1,29 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u2-biblia",
+  "upstream_ids": [
+    "NFR1.1", "NFR1.4", "NFR1.2", "NFR1.3", "NFR1.5", "NFR4.2", "NFR2.1", "NFR3.1", "NFR3.2",
+    "NFR4.1", "NFR4.4", "NFR4.3", "NFR5.1", "NFR5.3", "NFR5.5", "NFR5.6", "NFR5.7", "NFR5.8", "NFR5.9"
+  ],
+  "coverage": [
+    { "id": "NFR1.1", "status": "N/A", "target": "Comportamento do gancho e das colunas no navegador; nenhuma infraestrutura nova" },
+    { "id": "NFR1.4", "status": "N/A", "target": "Descarte de resposta antiga no navegador; nenhuma infraestrutura" },
+    { "id": "NFR1.2", "status": "N/A", "target": "Aviso de demora no navegador; nenhuma infraestrutura" },
+    { "id": "NFR1.3", "status": "N/A", "target": "Erro e nova tentativa no navegador; nenhuma infraestrutura" },
+    { "id": "NFR1.5", "status": "OK", "target": "infrastructure-specification.md (Dimensionamento: poucos kilobytes por leitura, dentro do plano gratuito) e monitoring-design.md (verificação manual)" },
+    { "id": "NFR4.2", "status": "N/A", "target": "Foco e teclado no navegador; verificação manual listada em monitoring-design.md" },
+    { "id": "NFR2.1", "status": "OK", "target": "monitoring-design.md (verificação manual nos três navegadores); alvo de compilação herdado da u1-conta (cicd-pipeline.md)" },
+    { "id": "NFR3.1", "status": "OK", "target": "monitoring-design.md (verificação manual a 1024 px e rolagem dentro das colunas)" },
+    { "id": "NFR3.2", "status": "N/A", "target": "Limite de 1140 px é do tema da u1-conta, no navegador; nenhuma infraestrutura" },
+    { "id": "NFR4.1", "status": "OK", "target": "monitoring-design.md (Lighthouse e conta de contraste dos botões desativados)" },
+    { "id": "NFR4.4", "status": "N/A", "target": "Idioma e link de salto são do AppShell da u1-conta; nenhuma infraestrutura" },
+    { "id": "NFR4.3", "status": "N/A", "target": "Nomes acessíveis no navegador; nenhuma infraestrutura" },
+    { "id": "NFR5.1", "status": "N/A", "target": "Nada é gravado; nenhuma infraestrutura (security-design.md)" },
+    { "id": "NFR5.3", "status": "OK", "target": "infrastructure-specification.md (CORS: leituras simples sem cabeçalho de autorização; política de conteúdo connect-src com a origem da API)" },
+    { "id": "NFR5.5", "status": "OK", "target": "infrastructure-specification.md (HTTPS e origem configurada herdados da u1-conta)" },
+    { "id": "NFR5.6", "status": "N/A", "target": "Texto exibido como texto no navegador; nenhuma infraestrutura (a política de conteúdo da u1-conta é a segunda barreira)" },
+    { "id": "NFR5.7", "status": "OK", "target": "infrastructure-specification.md (cabeçalhos e política de conteúdo sem mudança) e cicd-pipeline.md (check:build da u1-conta)" },
+    { "id": "NFR5.8", "status": "OK", "target": "cicd-pipeline.md (nenhuma dependência nova; npm ci e npm audit do verify)" },
+    { "id": "NFR5.9", "status": "OK", "target": "monitoring-design.md (item 5 da verificação pós-publicação: endereços inválidos) e infrastructure-specification.md (reescrita de rotas para subcaminhos)" }
+  ]
+}

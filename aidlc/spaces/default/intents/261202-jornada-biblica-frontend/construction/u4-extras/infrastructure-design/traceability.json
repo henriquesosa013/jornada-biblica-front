@@ -1,0 +1,30 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u4-extras",
+  "upstream_ids": ["NFR1.1", "NFR1.2", "NFR1.3", "NFR1.4", "NFR2.1", "NFR3.1", "NFR4.1", "NFR4.2", "NFR4.3", "NFR5.1", "NFR5.2", "NFR5.3", "NFR5.4", "NFR5.5", "NFR5.6", "NFR5.7", "NFR5.8", "NFR5.9", "NFR6.1", "NFR7.1", "NFR7.2", "NFR7.3", "NFR8.1"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "N/A", "target": "Indicadores no navegador; nenhuma infraestrutura" },
+    { "id": "NFR1.2", "status": "N/A", "target": "Aviso de demora no navegador; nenhuma infraestrutura" },
+    { "id": "NFR1.3", "status": "N/A", "target": "Erro no navegador; nenhuma infraestrutura" },
+    { "id": "NFR1.4", "status": "N/A", "target": "Comportamento da tela; nenhuma infraestrutura" },
+    { "id": "NFR2.1", "status": "OK", "target": "monitoring-design.md (verificação manual nos três navegadores)" },
+    { "id": "NFR3.1", "status": "OK", "target": "monitoring-design.md (verificação manual a 1024 px)" },
+    { "id": "NFR4.1", "status": "OK", "target": "monitoring-design.md (Lighthouse)" },
+    { "id": "NFR4.2", "status": "N/A", "target": "Foco no navegador; nenhuma infraestrutura" },
+    { "id": "NFR4.3", "status": "N/A", "target": "Nomes acessíveis no navegador; nenhuma infraestrutura" },
+    { "id": "NFR5.1", "status": "OK", "target": "infrastructure-specification.md (no-store nas chamadas com login)" },
+    { "id": "NFR5.2", "status": "N/A", "target": "Verificação no código; nenhuma infraestrutura" },
+    { "id": "NFR5.3", "status": "OK", "target": "infrastructure-specification.md (CORS e leitura sem token)" },
+    { "id": "NFR5.4", "status": "N/A", "target": "Fim de sessão no navegador" },
+    { "id": "NFR5.5", "status": "OK", "target": "infrastructure-specification.md (HTTPS da API na publicação)" },
+    { "id": "NFR5.6", "status": "N/A", "target": "Texto como texto no navegador" },
+    { "id": "NFR5.7", "status": "OK", "target": "infrastructure-specification.md (política de conteúdo sem mudança)" },
+    { "id": "NFR5.8", "status": "OK", "target": "cicd-pipeline.md (sem dependência nova)" },
+    { "id": "NFR5.9", "status": "N/A", "target": "Filtragem de campos no navegador" },
+    { "id": "NFR6.1", "status": "OK", "target": "cicd-pipeline.md (só VITE_API_URL)" },
+    { "id": "NFR7.1", "status": "OK", "target": "cicd-pipeline.md (testes no verify)" },
+    { "id": "NFR7.2", "status": "OK", "target": "cicd-pipeline.md (piso de 80%)" },
+    { "id": "NFR7.3", "status": "OK", "target": "cicd-pipeline.md (estilo no verify)" },
+    { "id": "NFR8.1", "status": "OK", "target": "infrastructure-specification.md (publicação herdada)" }
+  ]
+}

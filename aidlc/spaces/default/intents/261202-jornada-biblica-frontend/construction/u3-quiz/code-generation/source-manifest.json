@@ -1,0 +1,27 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-quiz",
+  "version": 1,
+  "writes": [
+    { "path": "src/quiz/QuizArea.jsx" },
+    { "path": "src/quiz/PerguntaAtual.jsx" },
+    { "path": "src/quiz/CaixaDeResultado.jsx" },
+    { "path": "src/quiz/ResultadoDaRodada.jsx" },
+    { "path": "src/quiz/rodada.js" },
+    { "path": "src/quiz/quizApi.js" },
+    { "path": "src/quiz/quiz.css" },
+    { "path": "src/quiz/quizApi.test.js" },
+    { "path": "src/quiz/rodada.test.js" },
+    { "path": "src/quiz/PerguntaAtual.test.jsx" },
+    { "path": "src/quiz/QuizArea.test.jsx" },
+    { "path": "src/quiz/ResultadoDaRodada.test.jsx" },
+    { "path": "src/quiz/quiz.integration.test.jsx" },
+    { "path": "src/quiz/guardas.test.jsx" },
+    { "path": "vite.config.js" },
+    { "path": "src/quiz/QuizProvisorio.jsx" },
+    { "path": "src/app/areas.js" },
+    { "path": "src/app/AppShell.test.jsx" },
+    { "path": "src/app/flows.integration.test.jsx" },
+    { "path": "src/test/server.js" }
+  ]
+}

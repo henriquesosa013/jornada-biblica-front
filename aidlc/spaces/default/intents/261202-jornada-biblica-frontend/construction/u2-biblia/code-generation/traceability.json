@@ -1,0 +1,176 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-biblia",
+  "upstream_ids": [
+    "AC2.1.1",
+    "AC2.1.2",
+    "AC2.1.3",
+    "AC2.1.4",
+    "AC2.2.1",
+    "AC2.2.2",
+    "AC2.2.3",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR1.4",
+    "NFR1.5",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR5.2",
+    "NFR5.4",
+    "NFR5.1",
+    "NFR5.3",
+    "NFR5.5",
+    "NFR5.6",
+    "NFR5.7",
+    "NFR5.8",
+    "NFR5.9"
+  ],
+  "coverage": [
+    {
+      "id": "AC2.1.1",
+      "status": "OK",
+      "target": "src/bible/BibleArea.test.jsx"
+    },
+    {
+      "id": "AC2.1.2",
+      "status": "OK",
+      "target": "src/bible/bibleApi.js"
+    },
+    {
+      "id": "AC2.1.3",
+      "status": "OK",
+      "target": "src/bible/bibleApi.js"
+    },
+    {
+      "id": "AC2.1.4",
+      "status": "OK",
+      "target": "src/bible/Colunas.test.jsx"
+    },
+    {
+      "id": "AC2.2.1",
+      "status": "OK",
+      "target": "src/bible/NavegacaoCapitulo.jsx"
+    },
+    {
+      "id": "AC2.2.2",
+      "status": "OK",
+      "target": "src/bible/NavegacaoCapitulo.test.jsx"
+    },
+    {
+      "id": "AC2.2.3",
+      "status": "OK",
+      "target": "src/bible/NavegacaoCapitulo.test.jsx"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "src/bible/useApiList.js"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "src/bible/useApiList.test.jsx"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "src/bible/useApiList.js"
+    },
+    {
+      "id": "NFR1.4",
+      "status": "OK",
+      "target": "src/bible/useApiList.js"
+    },
+    {
+      "id": "NFR1.5",
+      "status": "OK",
+      "target": "src/bible/Colunas.test.jsx"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "N/A",
+      "target": "Verificação manual em Chrome, Edge e Firefox no ponto de verificação; o alvo de compilação é da u1-conta e não mudou."
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "src/bible/bible.css"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "src/bible/bible.css"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "src/bible/bible.css"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "src/bible/BibleArea.jsx"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "src/bible/ColunaCapitulos.jsx"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "N/A",
+      "target": "Idioma e link de salto são do AppShell da u1-conta; esta parte não os altera."
+    },
+    {
+      "id": "NFR5.2",
+      "status": "N/A",
+      "target": "Armazenamento do token e da sessão é da u1-conta; a Bíblia não usa sessão nem grava nada."
+    },
+    {
+      "id": "NFR5.4",
+      "status": "N/A",
+      "target": "Encerramento de sessão por token recusado é da u1-conta; as chamadas da Bíblia são abertas, sem token."
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "src/bible/BibleArea.test.jsx"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "src/bible/bibleApi.test.js"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "N/A",
+      "target": "Origem da API, recusa de http e construção de publicação são do ApiClient e da construção da u1-conta; sem mudança."
+    },
+    {
+      "id": "NFR5.6",
+      "status": "OK",
+      "target": "src/bible/ColunaTexto.jsx"
+    },
+    {
+      "id": "NFR5.7",
+      "status": "OK",
+      "target": "src/bible/bible.css"
+    },
+    {
+      "id": "NFR5.8",
+      "status": "N/A",
+      "target": "Nenhuma dependência nova: package.json e package-lock.json não mudaram; a auditoria do verify passou."
+    },
+    {
+      "id": "NFR5.9",
+      "status": "OK",
+      "target": "src/bible/localizacao.js"
+    }
+  ]
+}

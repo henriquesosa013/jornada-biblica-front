@@ -1,0 +1,24 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-extras",
+  "version": 1,
+  "writes": [
+    { "path": "src/bible/versiculoApi.js" },
+    { "path": "src/bible/VersiculoDoDia.jsx" },
+    { "path": "src/bible/versiculo.css" },
+    { "path": "src/account/perfilApi.js" },
+    { "path": "src/account/Perfil.jsx" },
+    { "path": "src/bible/versiculoApi.test.js" },
+    { "path": "src/bible/VersiculoDoDia.test.jsx" },
+    { "path": "src/account/perfilApi.test.js" },
+    { "path": "src/account/Perfil.test.jsx" },
+    { "path": "src/app/extras.integration.test.jsx" },
+    { "path": "src/app/areas.js" },
+    { "path": "src/app/Home.jsx" },
+    { "path": "src/app/NavBar.jsx" },
+    { "path": "src/app/AppShell.test.jsx" },
+    { "path": "src/shared/apiClient.js" },
+    { "path": "src/shared/apiClient.test.js" },
+    { "path": "src/test/server.js" }
+  ]
+}

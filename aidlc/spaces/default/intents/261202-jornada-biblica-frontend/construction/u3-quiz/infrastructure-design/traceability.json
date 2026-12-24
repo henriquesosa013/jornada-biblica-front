@@ -1,0 +1,33 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u3-quiz",
+  "upstream_ids": ["NFR1.1", "NFR1.2", "NFR1.3", "NFR1.4", "NFR2.1", "NFR3.1", "NFR3.2", "NFR4.1", "NFR4.2", "NFR4.3", "NFR4.4", "NFR5.1", "NFR5.2", "NFR5.3", "NFR5.4", "NFR5.5", "NFR5.6", "NFR5.7", "NFR5.8", "NFR5.9", "NFR5.10", "NFR6.1", "NFR7.1", "NFR7.2", "NFR7.3", "NFR8.1"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "N/A", "target": "Indicadores no navegador; nenhuma infraestrutura" },
+    { "id": "NFR1.2", "status": "N/A", "target": "Aviso de demora no navegador; nenhuma infraestrutura" },
+    { "id": "NFR1.3", "status": "N/A", "target": "Erro e nova tentativa no navegador; nenhuma infraestrutura" },
+    { "id": "NFR1.4", "status": "N/A", "target": "Envio único no navegador; nenhuma infraestrutura" },
+    { "id": "NFR2.1", "status": "OK", "target": "monitoring-design.md (verificação manual nos três navegadores)" },
+    { "id": "NFR3.1", "status": "OK", "target": "monitoring-design.md (verificação manual a 1024 px)" },
+    { "id": "NFR3.2", "status": "N/A", "target": "Limite de 1140 px é do tema da u1-conta; nenhuma infraestrutura" },
+    { "id": "NFR4.1", "status": "OK", "target": "monitoring-design.md (Lighthouse e conta de contraste)" },
+    { "id": "NFR4.2", "status": "OK", "target": "monitoring-design.md (percurso só com o teclado)" },
+    { "id": "NFR4.3", "status": "N/A", "target": "Nomes acessíveis no navegador; nenhuma infraestrutura" },
+    { "id": "NFR4.4", "status": "N/A", "target": "Idioma e link de salto são do AppShell da u1-conta" },
+    { "id": "NFR5.1", "status": "N/A", "target": "Nada é gravado; nenhuma infraestrutura" },
+    { "id": "NFR5.2", "status": "N/A", "target": "Verificação no código da área; nenhuma infraestrutura" },
+    { "id": "NFR5.3", "status": "OK", "target": "infrastructure-specification.md (CORS com Authorization e política de conteúdo com a origem da API)" },
+    { "id": "NFR5.4", "status": "N/A", "target": "Fim de sessão no navegador; o 401 da API é a mudança FR7.1" },
+    { "id": "NFR5.5", "status": "OK", "target": "infrastructure-specification.md (HTTPS da API na publicação, herdado da u1-conta)" },
+    { "id": "NFR5.6", "status": "N/A", "target": "Texto exibido como texto no navegador; a política de conteúdo é a segunda barreira" },
+    { "id": "NFR5.7", "status": "OK", "target": "infrastructure-specification.md (política de conteúdo sem mudança) e cicd-pipeline.md (check:build)" },
+    { "id": "NFR5.8", "status": "OK", "target": "cicd-pipeline.md (sem dependência nova)" },
+    { "id": "NFR5.9", "status": "N/A", "target": "Corpo do envio montado no navegador; nenhuma infraestrutura" },
+    { "id": "NFR5.10", "status": "N/A", "target": "Envio único no navegador; nenhuma infraestrutura" },
+    { "id": "NFR6.1", "status": "OK", "target": "cicd-pipeline.md (só VITE_API_URL, já existente)" },
+    { "id": "NFR7.1", "status": "OK", "target": "cicd-pipeline.md (testes do quiz no verify)" },
+    { "id": "NFR7.2", "status": "OK", "target": "cicd-pipeline.md (piso de 80% sem mudança)" },
+    { "id": "NFR7.3", "status": "OK", "target": "cicd-pipeline.md (etapa de estilo do verify)" },
+    { "id": "NFR8.1", "status": "OK", "target": "infrastructure-specification.md (publicação automática herdada)" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-conta",
+  "upstream_ids": ["NFR1.1", "NFR1.2", "NFR1.3", "NFR1.4", "NFR2.1", "NFR3.1", "NFR3.2", "NFR4.1", "NFR4.2", "NFR4.3", "NFR4.4", "NFR5.1", "NFR5.2", "NFR5.3", "NFR5.4", "NFR5.5", "NFR5.6", "NFR5.7", "NFR5.8"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "ApiClient chama o estado loading aos 1 s (performance-design.md)" },
+    { "id": "NFR1.2", "status": "OK", "target": "ApiClient chama o estado slow aos 5 s (performance-design.md)" },
+    { "id": "NFR1.3", "status": "OK", "target": "cancelamento por tempo aos 60 s com Tentar de novo, confirmado em Q1 (performance-design.md)" },
+    { "id": "NFR1.4", "status": "OK", "target": "indicador de envio em andamento no formulário (performance-design.md)" },
+    { "id": "NFR2.1", "status": "OK", "target": "alvo de compilação fixado e verificação manual (performance-design.md)" },
+    { "id": "NFR3.1", "status": "OK", "target": "grade fluida com largura mínima de 1024 px (performance-design.md)" },
+    { "id": "NFR3.2", "status": "OK", "target": "contêiner de 1140 px centralizado (performance-design.md)" },
+    { "id": "NFR4.1", "status": "OK", "target": "tema com contraste verificado e auditoria manual (performance-design.md)" },
+    { "id": "NFR4.2", "status": "OK", "target": "elementos nativos e foco visível (performance-design.md)" },
+    { "id": "NFR4.3", "status": "OK", "target": "campo com rótulo obrigatório e erro ligado ao campo (performance-design.md)" },
+    { "id": "NFR4.4", "status": "OK", "target": "idioma da página e link para pular ao conteúdo (performance-design.md)" },
+    { "id": "NFR5.1", "status": "OK", "target": "senha só em memória da tela, limpa em falha (security-design.md)" },
+    { "id": "NFR5.2", "status": "OK", "target": "SessionStore grava só o token (security-design.md)" },
+    { "id": "NFR5.3", "status": "OK", "target": "cabeçalho de autorização só para a origem configurada (security-design.md)" },
+    { "id": "NFR5.4", "status": "OK", "target": "fim de sessão único na recusa do token (security-design.md)" },
+    { "id": "NFR5.5", "status": "OK", "target": "construção de produção exige https (security-design.md)" },
+    { "id": "NFR5.6", "status": "OK", "target": "conteúdo da API exibido como texto, HTML bruto proibido por regra de estilo (security-design.md)" },
+    { "id": "NFR5.7", "status": "OK", "target": "sem scripts externos, verificado no build (security-design.md)" },
+    { "id": "NFR5.8", "status": "OK", "target": "arquivo de travamento, npm ci e npm audit (security-design.md)" }
+  ]
+}

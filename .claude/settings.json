@@ -47,7 +47,9 @@
       "Bash(aidlc config flags --clear-bypass AIDLC_DISABLE_USAGE_TRACKING --yes)",
       "Bash(aidlc config flags --clear-bypass AIDLC_DISABLE_SENSORS --yes)",
       "Bash(aidlc config flags --clear-bypass AIDLC_DISABLE_LEARNINGS --yes)",
-      "Bash(aidlc config flags --clear-bypass AIDLC_DISABLE_SUMMARY_CONFIRMATION --yes)"
+      "Bash(aidlc config flags --clear-bypass AIDLC_DISABLE_SUMMARY_CONFIRMATION --yes)",
+      "Bash(aidlc team-board)",
+      "Bash(aidlc team-board *)"
     ]
   },
   "env": {

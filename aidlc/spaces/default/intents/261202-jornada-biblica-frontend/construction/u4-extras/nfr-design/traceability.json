@@ -1,0 +1,30 @@
+{
+  "stage": "nfr-design",
+  "unit": "u4-extras",
+  "upstream_ids": ["NFR1.1", "NFR1.2", "NFR1.3", "NFR1.4", "NFR2.1", "NFR3.1", "NFR4.1", "NFR4.2", "NFR4.3", "NFR5.1", "NFR5.2", "NFR5.3", "NFR5.4", "NFR5.5", "NFR5.6", "NFR5.7", "NFR5.8", "NFR5.9", "NFR6.1", "NFR7.1", "NFR7.2", "NFR7.3", "NFR8.1"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "performance-design: avisos do ApiClient por lugar" },
+    { "id": "NFR1.2", "status": "OK", "target": "performance-design: aviso de demora por lugar" },
+    { "id": "NFR1.3", "status": "OK", "target": "performance-design: erro no perfil e cartão vazio" },
+    { "id": "NFR1.4", "status": "OK", "target": "performance-design: efeito com limpeza e página independente do cartão" },
+    { "id": "NFR2.1", "status": "OK", "target": "performance-design: só recursos padrão" },
+    { "id": "NFR3.1", "status": "OK", "target": "performance-design: cartão com quebra de palavra" },
+    { "id": "NFR4.1", "status": "OK", "target": "performance-design: cores do tema" },
+    { "id": "NFR4.2", "status": "OK", "target": "performance-design: foco no título Perfil" },
+    { "id": "NFR4.3", "status": "OK", "target": "performance-design: região aria-live própria e lista de descrição" },
+    { "id": "NFR5.1", "status": "OK", "target": "security-design: nada gravado e no-store" },
+    { "id": "NFR5.2", "status": "OK", "target": "security-design: arquivos sem acesso ao armazenamento" },
+    { "id": "NFR5.3", "status": "OK", "target": "security-design: versículo sem auth" },
+    { "id": "NFR5.4", "status": "OK", "target": "security-design: session-expired sem ação" },
+    { "id": "NFR5.5", "status": "OK", "target": "security-design: regras do ApiClient" },
+    { "id": "NFR5.6", "status": "OK", "target": "security-design: texto do React" },
+    { "id": "NFR5.7", "status": "OK", "target": "security-design: sem recurso externo" },
+    { "id": "NFR5.8", "status": "OK", "target": "security-design: sem dependência nova" },
+    { "id": "NFR5.9", "status": "OK", "target": "security-design: perfilApi devolve só três campos" },
+    { "id": "NFR6.1", "status": "OK", "target": "security-design: endereço só pelo ApiClient" },
+    { "id": "NFR7.1", "status": "OK", "target": "security-design: testes dos fluxos E1 a E3" },
+    { "id": "NFR7.2", "status": "OK", "target": "security-design: piso de 80%" },
+    { "id": "NFR7.3", "status": "OK", "target": "security-design: npm run verify" },
+    { "id": "NFR8.1", "status": "OK", "target": "security-design: publicação herdada" }
+  ]
+}

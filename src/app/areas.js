@@ -11,6 +11,7 @@
 //   inMenu: false: a área tem endereço, mas não aparece no menu
 //   adminOnly:     o item só aparece no menu de quem administra (a API é quem confere)
 //   group:         (opcional) endereços que também acendem este item do menu
+import { matchPath } from 'react-router-dom';
 import CriarConta from '../account/CriarConta.jsx';
 import Entrar from '../account/Entrar.jsx';
 import Perfil from '../account/Perfil.jsx';
@@ -140,6 +141,11 @@ export const areas = [
     component: CriarConta,
   },
 ];
+
+/** A área de um endereço, ou `undefined` (a página inicial e o que não existe). */
+export function areaDe(pathname) {
+  return areas.find(({ path, routePath }) => matchPath(routePath ?? path, pathname));
+}
 
 /** Itens do menu visíveis para quem tem (ou não) sessão, na ordem do registro. */
 export function menuItemsFor(signedIn, admin = false, registry = areas) {

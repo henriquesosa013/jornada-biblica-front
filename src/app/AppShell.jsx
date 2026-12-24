@@ -7,12 +7,13 @@ import Home from './Home.jsx';
 import NavBar from './NavBar.jsx';
 import ProtectedRoute, { GuestOnly } from './ProtectedRoute.jsx';
 import Rodape from './Rodape.jsx';
-import { areas } from './areas.js';
+import { areaDe, areas } from './areas.js';
 import { useTituloDaAba } from './useTituloDaAba.js';
 
 // Máquina de estados da sessão (functional-spec):
-//  - token recusado (`rejected-token`): guarda a rota atual em `returnTo` (uma só vez, porque o
-//    SessionStore só encerra uma vez) e leva a Entrar com o aviso de acesso expirado;
+//  - token recusado (`rejected-token`) em tela que pede conta: guarda a rota atual em `returnTo`
+//    (uma só vez, porque o SessionStore só encerra uma vez) e leva a Entrar com o aviso de acesso
+//    expirado. Em tela aberta a todos (início, Bíblia), a pessoa fica onde está, como visitante;
 //  - "Sair" (`logout`): leva à página inicial, sem aviso e com `replace`, para que "voltar" não
 //    reabra a tela protegida (a guarda de ProtectedRoute vale em toda navegação).
 function useSessionTransitions() {
@@ -31,6 +32,7 @@ function useSessionTransitions() {
         if (state.status !== 'signed-out') return;
         if (state.reason === 'rejected-token') {
           const { pathname, search, hash } = locationRef.current;
+          if (!areaDe(pathname)?.requiresLogin) return;
           returnTo.set(`${pathname}${search}${hash}`);
           navigate('/entrar', { replace: true, state: { notice: 'expired' } });
         } else {

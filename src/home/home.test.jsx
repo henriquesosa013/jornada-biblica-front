@@ -115,10 +115,14 @@ describe('página inicial com login', () => {
     expect(await screen.findByTestId('progresso-pontos')).toHaveTextContent('12');
   });
 
-  it('acesso vencido leva a Entrar, sem erro na tela', async () => {
+  it('acesso vencido: a página inicial continua aberta, como para quem visita', async () => {
     server.use(http.get(`${API}/users/me`, () => new HttpResponse(null, { status: 401 })));
     renderApp({ signedIn: true });
-    await waitFor(() => expect(rota()).toBe('/entrar'));
+    await waitFor(() =>
+      expect(screen.getByTestId('inicio-principal')).toHaveTextContent('Começar agora'),
+    );
+    expect(rota()).toBe('/');
+    expect(screen.getByTestId('menu-entrar')).toBeInTheDocument();
     expect(screen.queryByTestId('estado-erro')).not.toBeInTheDocument();
   });
 });

@@ -707,3 +707,97 @@ input[type='file']:focus-visible + label {
 main:focus {
   outline: none;
 }
+
+/* Rodapé: encosta no fim da janela mesmo em tela com pouco conteúdo. */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#root > .pagina {
+  flex: 1 0 auto;
+}
+
+.rodape-colinas {
+  display: block;
+  width: 100%;
+  height: 4.5rem;
+  margin-bottom: -1px; /* sem fresta entre a colina e o chão */
+}
+
+.cena-meio {
+  fill: var(--colina-meio);
+}
+
+.cena-perto {
+  fill: var(--colina-perto);
+}
+
+.rodape-chao {
+  padding-block: 1.5rem 2.5rem;
+  color: var(--sobre-rodape);
+  background-color: var(--colina-perto);
+}
+
+.rodape-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.rodape blockquote {
+  max-width: 32rem;
+  margin: 0;
+}
+
+.rodape blockquote p {
+  margin-bottom: 0.25rem;
+  font-family: var(--letra-leitura);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.rodape cite {
+  font-size: 1rem;
+  font-style: normal;
+}
+
+.aparencia legend {
+  float: none;
+  width: auto;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.aparencia-opcoes {
+  display: inline-flex;
+  border: 1px solid var(--sobre-rodape);
+  border-radius: 0.5rem;
+}
+
+.aparencia label {
+  display: grid;
+  place-items: center;
+  min-height: 2.875rem;
+  padding-inline: 0.875rem;
+  border-radius: 0.4375rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--tempo-toque) ease;
+}
+
+/* O escolhido inverte as cores: a diferença não depende de matiz. */
+.aparencia label:has(input:checked) {
+  color: var(--colina-perto);
+  background-color: var(--sobre-rodape);
+  font-weight: 700;
+}
+
+.aparencia label:has(input:focus-visible) {
+  outline: 3px solid var(--sobre-rodape);
+  outline-offset: 3px;
+}

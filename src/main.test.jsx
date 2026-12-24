@@ -58,11 +58,14 @@ describe('contraste do tema (NFR4.1)', () => {
       .replace(/@import[^;]*;/g, '');
   const bootstrapCss = read('../node_modules/bootstrap/dist/css/bootstrap.css');
   const themeCss = read('shared/theme.css');
-  const [coresClaras, coresEscuras] = read('shared/cores.css').split(
-    '@media (prefers-color-scheme: dark)',
-  );
-  const claro = declarationsOf(coresClaras, ':root');
-  const paletas = { claro, escuro: { ...claro, ...declarationsOf(coresEscuras, ':root') } };
+  // Cada cor vem como light-dark(claro, escuro).
+  const cores = Object.entries(declarationsOf(read('shared/cores.css'), ':root'))
+    .map(([nome, valor]) => [nome, valor.match(/^light-dark\((#\w+), (#\w+)\)$/)])
+    .filter(([, par]) => par);
+  const paletas = {
+    claro: Object.fromEntries(cores.map(([nome, par]) => [nome, par[1]])),
+    escuro: Object.fromEntries(cores.map(([nome, par]) => [nome, par[2]])),
+  };
 
   // Só aceita o seletor idêntico ao do Bootstrap, para a troca ter a mesma especificidade.
   function declarationsOf(css, selector) {
@@ -201,6 +204,7 @@ describe('contraste do tema (NFR4.1)', () => {
     // Botão contornado sobre o céu e texto sobre o verde cheio: AA.
     expect(contrast(cor['--destaque-texto'], cor['--ceu'])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(cor['--sobre-acento'], cor['--acento'])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(cor['--sobre-rodape'], cor['--colina-perto'])).toBeGreaterThanOrEqual(4.5);
     // Borda de campo e de alternativa.
     expect(contrast(cor['--contorno'], cor['--fundo'])).toBeGreaterThanOrEqual(3);
   });

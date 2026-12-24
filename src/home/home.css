@@ -69,9 +69,9 @@
   }
 }
 
+/* Estrelas e lâmpada só existem de noite. */
 .cena-estrelas {
-  display: none;
-  fill: var(--astro);
+  fill: light-dark(transparent, var(--astro));
 }
 
 .cena-halo {
@@ -85,14 +85,6 @@
 
 .cena-longe {
   fill: var(--colina-longe);
-}
-
-.cena-meio {
-  fill: var(--colina-meio);
-}
-
-.cena-perto {
-  fill: var(--colina-perto);
 }
 
 .cena-arvore {
@@ -120,20 +112,11 @@
 
 .cena-luz,
 .cena-lampada {
-  display: none;
-  fill: var(--destaque-toque);
+  fill: light-dark(transparent, var(--destaque-toque));
 }
 
 .cena-luz {
   opacity: 0.22;
-}
-
-@media (prefers-color-scheme: dark) {
-  .cena-estrelas,
-  .cena-luz,
-  .cena-lampada {
-    display: inline;
-  }
 }
 
 /* Progresso e continuar ---------------------------------------------------------------------- */

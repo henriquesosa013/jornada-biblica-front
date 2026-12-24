@@ -3,76 +3,50 @@
 
    As cores marcadas com (paleta) são as da "Nova Paleta: Jornada Bíblica". As outras são tons
    próximos, criados para o texto ser lido com folga ou para marcar erro, que a paleta não traz.
-   O modo escuro segue a escolha do aparelho da pessoa. */
+   Cada cor traz os dois modos: light-dark(claro, escuro). Vale a escolha do aparelho, ou a que a
+   pessoa fizer em "Aparência", no rodapé (aparencia.js escreve `data-aparencia` no <html>). */
 
 :root {
   color-scheme: light dark;
 
-  --fundo: #faf5ee; /* papel marfim quente (paleta) */
-  --superficie: #ffffff; /* branco puro (paleta) */
-  --borda: #e3d9cd; /* trigo suave (paleta) */
-  --texto: #231b17; /* café escuro (paleta) */
-  --texto-secundario: #615248; /* referências (paleta) */
-  --destaque: #c25634; /* terracota intenso (paleta) */
-  --acento: #566e43; /* verde sálvia (paleta) */
+  --fundo: light-dark(#faf5ee, #1a1614); /* papel marfim quente (paleta) */
+  --superficie: light-dark(#ffffff, #25201d); /* branco puro (paleta) */
+  --borda: light-dark(#e3d9cd, #332b27); /* trigo suave (paleta) */
+  --texto: light-dark(#231b17, #f6f1eb); /* café escuro (paleta) */
+  --texto-secundario: light-dark(#615248, #b8aea4); /* referências (paleta) */
+  --destaque: light-dark(#c25634, #d46f4d); /* terracota intenso (paleta) */
+  --acento: light-dark(#566e43, #728a5c); /* verde sálvia (paleta) */
 
-  --destaque-toque: #a8472a; /* botão com o mouse em cima ou pressionado */
-  --sobre-destaque: #ffffff;
-  --destaque-texto: #8a371f; /* links e contorno do foco: 7:1 sobre o fundo */
-  --destaque-suave: #f6e6dc; /* fundo do item escolhido */
-  --neutro-suave: #f1e9de; /* mouse em cima */
-  --neutro-forte: #ede5da; /* botão desativado */
-  --contorno: #8c7b6e; /* borda de campo: 3:1 sobre o fundo */
-  --certo-texto: #36482a;
-  --certo-fundo: #e9efe2;
-  --erro: #9b1c2b;
-  --erro-texto: #7a1522;
-  --erro-fundo: #f8e4e4;
-  --sobre-acento: #ffffff;
+  --destaque-toque: light-dark(#a8472a, #e08563); /* botão com o mouse em cima ou pressionado */
+  --sobre-destaque: light-dark(#ffffff, #1a1614);
+  --destaque-texto: light-dark(#8a371f, #efa98f); /* links e contorno do foco: 7:1 sobre o fundo */
+  --destaque-suave: light-dark(#f6e6dc, #3d2a22); /* fundo do item escolhido */
+  --neutro-suave: light-dark(#f1e9de, #2c2622); /* mouse em cima */
+  --neutro-forte: light-dark(#ede5da, #332b27); /* botão desativado */
+  --contorno: light-dark(#8c7b6e, #8a7d73); /* borda de campo: 3:1 sobre o fundo */
+  --certo-texto: light-dark(#36482a, #c3d4b3);
+  --certo-fundo: light-dark(#e9efe2, #28301f);
+  --erro: light-dark(#9b1c2b, #f2a0a6);
+  --erro-texto: light-dark(#7a1522, #f5bfc2);
+  --erro-fundo: light-dark(#f8e4e4, #3b2022);
+  --sobre-acento: light-dark(#ffffff, #1a1614);
+  --sobre-rodape: light-dark(#ffffff, #f6f1eb); /* texto sobre a colina de perto */
 
-  /* Cena da página inicial: amanhecer. */
-  --ceu: #f8e2cd;
-  --astro: #e2834f;
-  --colina-longe: #cfc79c;
-  --colina-meio: #93a675;
-  --colina-perto: #566e43;
-  --arvore: #3f5431;
-  --caminho: #f6e9d6;
-  --figura: #3a2a22;
+  /* Cena da página inicial: amanhecer no claro, noite de lua no escuro. */
+  --ceu: light-dark(#f8e2cd, #2b2325);
+  --astro: light-dark(#e2834f, #f0dcc0);
+  --colina-longe: light-dark(#cfc79c, #4a4636);
+  --colina-meio: light-dark(#93a675, #3a4530);
+  --colina-perto: light-dark(#566e43, #2a3322);
+  --arvore: light-dark(#3f5431, #1e2618);
+  --caminho: light-dark(#f6e9d6, #8a7159);
+  --figura: light-dark(#3a2a22, #f6e6d2);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fundo: #1a1614; /* espresso profundo (paleta) */
-    --superficie: #25201d; /* sépia escuro (paleta) */
-    --borda: #332b27; /* bordas sutis (paleta) */
-    --texto: #f6f1eb; /* pergaminho claro (paleta) */
-    --texto-secundario: #b8aea4; /* areia suave (paleta) */
-    --destaque: #d46f4d; /* terracota quente (paleta) */
-    --acento: #728a5c; /* verde oliva (paleta) */
+:root[data-aparencia='claro'] {
+  color-scheme: light;
+}
 
-    --destaque-toque: #e08563;
-    --sobre-destaque: #1a1614; /* texto claro aqui ficaria em 3:1; o escuro dá 5:1 */
-    --destaque-texto: #efa98f;
-    --destaque-suave: #3d2a22;
-    --neutro-suave: #2c2622;
-    --neutro-forte: #332b27;
-    --contorno: #8a7d73;
-    --certo-texto: #c3d4b3;
-    --certo-fundo: #28301f;
-    --erro: #f2a0a6;
-    --erro-texto: #f5bfc2;
-    --erro-fundo: #3b2022;
-    --sobre-acento: #1a1614;
-
-    /* Cena da página inicial: noite de lua. */
-    --ceu: #2b2325;
-    --astro: #f0dcc0;
-    --colina-longe: #4a4636;
-    --colina-meio: #3a4530;
-    --colina-perto: #2a3322;
-    --arvore: #1e2618;
-    --caminho: #8a7159;
-    --figura: #f6e6d2;
-  }
+:root[data-aparencia='escuro'] {
+  color-scheme: dark;
 }

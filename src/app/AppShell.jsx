@@ -6,6 +6,7 @@ import { useServices } from '../shared/services.jsx';
 import Home from './Home.jsx';
 import NavBar from './NavBar.jsx';
 import ProtectedRoute, { GuestOnly } from './ProtectedRoute.jsx';
+import Rodape from './Rodape.jsx';
 import { areas } from './areas.js';
 import { useTituloDaAba } from './useTituloDaAba.js';
 
@@ -86,6 +87,7 @@ export default function AppShell() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Container>
+      <Rodape />
     </>
   );
 }

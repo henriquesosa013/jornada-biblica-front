@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import EstadoDaChamada from '../shared/ui/EstadoDaChamada.jsx';
+import { guardarLetra, lerLetra } from './letraGuardada.js';
 import NavegacaoCapitulo from './NavegacaoCapitulo.jsx';
+import TamanhoDaLetra from './TamanhoDaLetra.jsx';
 
 /**
  * Coluna Texto: cabeçalho "<livro> <n>", versículos e navegação de capítulo. Com capítulo no
@@ -21,6 +24,12 @@ export default function ColunaTexto({
   tituloRef,
 }) {
   const temCapitulo = livro !== null && capitulo !== null;
+  const [letra, setLetra] = useState(lerLetra);
+
+  function mudarLetra(nova) {
+    setLetra(nova);
+    guardarLetra(nova);
+  }
 
   return (
     <section
@@ -42,13 +51,16 @@ export default function ColunaTexto({
       ) : null}
       {temCapitulo ? (
         <>
-          <h3
-            ref={tituloRef}
-            tabIndex={-1}
-            className="bible-heading"
-            data-testid="titulo-texto"
-          >{`${livro} ${capitulo}`}</h3>
-          <div className="bible-verses" data-testid="versiculos">
+          <div className="bible-abertura">
+            <h3
+              ref={tituloRef}
+              tabIndex={-1}
+              className="bible-heading"
+              data-testid="titulo-texto"
+            >{`${livro} ${capitulo}`}</h3>
+            <TamanhoDaLetra tamanho={letra} onMudar={mudarLetra} />
+          </div>
+          <div className="bible-verses" data-letra={letra} data-testid="versiculos">
             <EstadoDaChamada
               state={estado}
               onRetry={onRetry}

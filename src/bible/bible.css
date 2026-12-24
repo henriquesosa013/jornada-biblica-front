@@ -113,11 +113,62 @@
   line-height: 1.75;
 }
 
-.bible-heading {
-  margin-bottom: 1rem;
+/* Tamanhos do "A−" e "A+". O 1 é o padrão. */
+.bible-verses[data-letra='0'] {
+  font-size: 1.125rem;
+}
+
+.bible-verses[data-letra='2'] {
+  font-size: 1.5rem;
+}
+
+.bible-verses[data-letra='3'] {
   font-size: 1.75rem;
+  line-height: 1.65;
+}
+
+.bible-verses[data-letra='4'] {
+  font-size: 2.125rem;
+  line-height: 1.6;
+}
+
+/* Abertura do capítulo: o título, como em um livro, e o tamanho da letra. */
+.bible-abertura {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 40rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.bible-heading {
+  margin-bottom: 0;
+  font-family: var(--letra-leitura);
+  font-size: 2.25rem;
   font-weight: 700;
+  font-variant-numeric: lining-nums;
   letter-spacing: -0.02em;
+}
+
+.bible-letra {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.bible-letra .btn {
+  min-width: 3.25rem;
+  padding-inline: 0.75rem;
+}
+
+.bible-letra .btn[aria-disabled='true'] {
+  color: var(--texto-secundario);
+  background-color: var(--neutro-forte);
+  border-color: var(--neutro-forte);
+  transform: none;
 }
 
 .bible-verse {

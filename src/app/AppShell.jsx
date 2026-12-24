@@ -7,6 +7,7 @@ import Home from './Home.jsx';
 import NavBar from './NavBar.jsx';
 import ProtectedRoute, { GuestOnly } from './ProtectedRoute.jsx';
 import { areas } from './areas.js';
+import { useTituloDaAba } from './useTituloDaAba.js';
 
 // Máquina de estados da sessão (functional-spec):
 //  - token recusado (`rejected-token`): guarda a rota atual em `returnTo` (uma só vez, porque o
@@ -51,6 +52,7 @@ function wrap(area) {
 
 export default function AppShell() {
   useSessionTransitions();
+  useTituloDaAba();
 
   function skipToContent(event) {
     event.preventDefault();

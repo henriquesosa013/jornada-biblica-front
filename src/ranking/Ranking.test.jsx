@@ -1,6 +1,7 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { StrictMode } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { ServicesProvider } from '../shared/services.jsx';
 import { ERROR_TEXT } from '../shared/ui/EstadoDaChamada.jsx';
@@ -145,7 +146,9 @@ describe('Ranking', () => {
     render(
       <StrictMode>
         <ServicesProvider services={{ apiClient }}>
-          <Ranking />
+          <MemoryRouter>
+            <Ranking />
+          </MemoryRouter>
         </ServicesProvider>
       </StrictMode>,
     );

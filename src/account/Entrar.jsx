@@ -12,6 +12,7 @@ const FIELDS = ['email', 'password'];
 // Avisos que chegam pela navegação (estado da rota): vindo do cadastro ou de acesso expirado.
 const NOTICES = {
   'account-created': { variant: 'success', text: 'Conta criada. Entre para continuar.' },
+  'password-changed': { variant: 'success', text: 'Senha trocada. Entre com a senha nova.' },
   expired: { variant: 'info', text: 'Seu acesso expirou. Entre de novo para continuar.' },
 };
 
@@ -30,6 +31,7 @@ export default function Entrar() {
   // 'ready' | 'loading' | 'slow' | 'error'. O "carregando" é o texto do botão, desde o clique.
   const [callState, setCallState] = useState('ready');
   const [badCredentials, setBadCredentials] = useState(false);
+  const [suspended, setSuspended] = useState(false);
   // Proteção na ação contra envio duplo (NFR1.4): vale mesmo antes de o botão ser redesenhado.
   const sending = useRef(false);
   const mounted = useRef(true);
@@ -69,6 +71,7 @@ export default function Entrar() {
     setSubmitting(true);
     setCallState('loading');
     setBadCredentials(false);
+    setSuspended(false);
 
     const result = await apiClient.login(
       { email: values.email.trim(), password: values.password },
@@ -89,6 +92,9 @@ export default function Entrar() {
       setBadCredentials(true);
       setValues((current) => ({ ...current, password: '' }));
       passwordInput.current?.focus();
+    } else if (result.kind === 'suspended') {
+      setCallState('ready');
+      setSuspended(true);
     } else {
       // unavailable ou unexpected: "Tentar de novo" reenvia os mesmos dados.
       setCallState('error');
@@ -112,7 +118,7 @@ export default function Entrar() {
     <div className="tela-formulario" data-testid="tela-entrar">
       <h1>Entrar</h1>
 
-      {notice && !badCredentials ? (
+      {notice && !badCredentials && !suspended ? (
         <AvisoNaTela variant={notice.variant} testId="aviso-da-tela" className="mb-3">
           {notice.text}
         </AvisoNaTela>
@@ -120,6 +126,12 @@ export default function Entrar() {
       {badCredentials ? (
         <AvisoNaTela variant="error" testId="aviso-credenciais" className="mb-3">
           E-mail ou senha incorretos.
+        </AvisoNaTela>
+      ) : null}
+
+      {suspended ? (
+        <AvisoNaTela variant="error" testId="aviso-suspensa" className="mb-3">
+          Esta conta está suspensa. Fale com quem administra o site.
         </AvisoNaTela>
       ) : null}
 
@@ -165,6 +177,16 @@ export default function Entrar() {
       </Form>
 
       <p className="mt-3 mb-0">
+        <Link
+          to="/esqueci-senha"
+          state={{ email: values.email.trim() }}
+          className="link-toque"
+          data-testid="link-esqueci-senha"
+        >
+          Esqueci minha senha
+        </Link>
+      </p>
+      <p className="mb-0">
         Ainda não tem conta?{' '}
         <Link to="/criar-conta" className="link-toque" data-testid="link-criar-conta">
           Criar conta

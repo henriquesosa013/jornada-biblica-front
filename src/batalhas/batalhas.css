@@ -1,0 +1,41 @@
+/* Batalhas: placar e relógio. */
+
+.placar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--borda);
+  text-align: center;
+}
+
+.placar div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.placar dt {
+  color: var(--texto-secundario);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.placar dd {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.relogio {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.relogio-acabando {
+  color: var(--erro);
+}

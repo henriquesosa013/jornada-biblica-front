@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Table } from 'react-bootstrap';
+import AbasDaComunidade from '../app/AbasDaComunidade.jsx';
 import { useServices } from '../shared/services.jsx';
 import EstadoDaChamada from '../shared/ui/EstadoDaChamada.jsx';
 import { LIMITE, montarRanking } from './classificacao.js';
@@ -112,6 +113,7 @@ export default function Ranking() {
 
   return (
     <section className="tela-estreita" aria-labelledby="titulo-ranking" data-testid="tela-ranking">
+      <AbasDaComunidade />
       <h1 id="titulo-ranking" tabIndex={-1} ref={tituloRef} data-testid="ranking-titulo">
         Ranking
       </h1>

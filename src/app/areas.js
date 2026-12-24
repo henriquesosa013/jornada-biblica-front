@@ -8,10 +8,21 @@
 //   routePath:     (opcional) rota da área quando ela aceita subcaminhos, por exemplo
 //                  `/biblia/*`. O AppShell usa `routePath ?? path` como rota; o menu continua
 //                  usando `path` como destino do link.
+//   inMenu: false: a área tem endereço, mas não aparece no menu
+//   adminOnly:     o item só aparece no menu de quem administra (a API é quem confere)
+//   group:         (opcional) endereços que também acendem este item do menu
 import CriarConta from '../account/CriarConta.jsx';
+import EsqueciSenha from '../account/EsqueciSenha.jsx';
 import Entrar from '../account/Entrar.jsx';
 import Perfil from '../account/Perfil.jsx';
+import Amigos from '../amigos/Amigos.jsx';
+import Avisos from '../avisos/Avisos.jsx';
+import Batalha from '../batalhas/Batalha.jsx';
+import Batalhas from '../batalhas/Batalhas.jsx';
 import BibleArea from '../bible/BibleArea.jsx';
+import Duvidas from '../duvidas/Duvidas.jsx';
+import Feed from '../feed/Feed.jsx';
+import Painel from '../painel/Painel.jsx';
 import QuizArea from '../quiz/QuizArea.jsx';
 import Ranking from '../ranking/Ranking.jsx';
 
@@ -33,13 +44,77 @@ export const areas = [
     guestOnly: false,
     component: QuizArea,
   },
+  // Comunidade: um item do menu para quatro telas, ligadas entre si por AbasDaComunidade.
+  {
+    id: 'feed',
+    label: 'Comunidade',
+    path: '/feed',
+    group: ['/feed', '/amigos', '/batalhas', '/ranking'],
+    requiresLogin: true,
+    guestOnly: false,
+    component: Feed,
+  },
+  {
+    id: 'amigos',
+    label: 'Amigos',
+    path: '/amigos',
+    inMenu: false,
+    requiresLogin: true,
+    guestOnly: false,
+    component: Amigos,
+  },
+  {
+    id: 'batalhas',
+    label: 'Batalhas',
+    path: '/batalhas',
+    inMenu: false,
+    requiresLogin: true,
+    guestOnly: false,
+    component: Batalhas,
+  },
+  {
+    id: 'batalha',
+    label: 'Batalha',
+    path: '/batalhas/:id',
+    inMenu: false,
+    requiresLogin: true,
+    guestOnly: false,
+    component: Batalha,
+  },
   {
     id: 'ranking',
     label: 'Ranking',
     path: '/ranking',
+    inMenu: false,
     requiresLogin: true,
     guestOnly: false,
     component: Ranking,
+  },
+  {
+    id: 'duvidas',
+    label: 'Dúvidas',
+    path: '/duvidas',
+    requiresLogin: true,
+    guestOnly: false,
+    component: Duvidas,
+  },
+  {
+    id: 'avisos',
+    label: 'Avisos',
+    path: '/avisos',
+    requiresLogin: true,
+    guestOnly: false,
+    component: Avisos,
+  },
+  {
+    id: 'painel',
+    label: 'Painel',
+    path: '/painel',
+    routePath: '/painel/*',
+    adminOnly: true,
+    requiresLogin: true,
+    guestOnly: false,
+    component: Painel,
   },
   {
     id: 'perfil',
@@ -58,6 +133,15 @@ export const areas = [
     component: Entrar,
   },
   {
+    id: 'esqueci-senha',
+    label: 'Esqueci minha senha',
+    path: '/esqueci-senha',
+    inMenu: false,
+    requiresLogin: false,
+    guestOnly: true,
+    component: EsqueciSenha,
+  },
+  {
     id: 'criar-conta',
     label: 'Criar conta',
     path: '/criar-conta',
@@ -68,8 +152,9 @@ export const areas = [
 ];
 
 /** Itens do menu visíveis para quem tem (ou não) sessão, na ordem do registro. */
-export function menuItemsFor(signedIn, registry = areas) {
+export function menuItemsFor(signedIn, admin = false, registry = areas) {
   return registry.filter((area) => {
+    if (area.inMenu === false || (area.adminOnly && !admin)) return false;
     if (area.requiresLogin) return signedIn;
     if (area.guestOnly) return !signedIn;
     return true;

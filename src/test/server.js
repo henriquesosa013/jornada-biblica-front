@@ -86,6 +86,8 @@ export const VERSE_OF_DAY = {
 // Respostas padrão da Bíblia (livro ou capítulo desconhecido devolve lista vazia, como a API), do
 // versículo do dia e do quiz. Cada teste troca a resposta de uma rota com `server.use(...)`.
 export const defaultHandlers = [
+  http.get(`${API}/blocks`, () => HttpResponse.json([])),
+  http.get(`${API}/notifications/unread`, () => HttpResponse.json({ total: 0 })),
   http.get(`${API}/questions`, () => HttpResponse.json(QUIZ_QUESTIONS)),
   http.post(`${API}/questions/answer`, () => HttpResponse.json(QUIZ_ANSWER)),
   http.get(`${API}/users/me`, () => HttpResponse.json(USER_PROFILE)),

@@ -3,7 +3,7 @@ import { Button, Form, InputGroup } from 'react-bootstrap';
 
 /**
  * Campo de formulário com rótulo visível obrigatório (NFR4.3), erro ligado ao campo e anunciado,
- * e, nas senhas, o botão "Mostrar"/"Ocultar".
+ * e, nas senhas, o botão "Mostrar"/"Ocultar". Com `rows`, vira um campo de várias linhas.
  */
 export default function CampoDeFormulario({
   label,
@@ -14,6 +14,9 @@ export default function CampoDeFormulario({
   error,
   name,
   autoComplete,
+  maxLength,
+  inputMode,
+  rows,
   inputRef,
   disabled = false,
   testId,
@@ -29,7 +32,9 @@ export default function CampoDeFormulario({
   const isPassword = type === 'password';
   const control = (
     <Form.Control
-      type={isPassword && visible ? 'text' : type}
+      {...(rows ? { as: 'textarea', rows } : { type: isPassword && visible ? 'text' : type })}
+      maxLength={maxLength}
+      inputMode={inputMode}
       name={name}
       value={value}
       onChange={onChange}

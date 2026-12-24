@@ -23,14 +23,22 @@ const aceitarLogin = () =>
   server.use(http.post(`${API}/login`, () => HttpResponse.json({ token: 'token-novo' })));
 
 describe('u4-extras de ponta a ponta', () => {
-  it('"Perfil" só aparece no menu com sessão, entre o Ranking e o Sair (AC5.1.2)', async () => {
+  it('"Perfil" só aparece no menu com sessão, entre Avisos e Sair (AC5.1.2)', async () => {
     const fora = renderApp();
     expect(rotulos()).toEqual(['Bíblia', 'Entrar', 'Criar conta']);
     expect(within(menu()).queryByRole('link', { name: 'Perfil' })).not.toBeInTheDocument();
     fora.unmount();
 
     const { user } = renderApp({ signedIn: true });
-    expect(rotulos()).toEqual(['Bíblia', 'Quiz', 'Ranking', 'Perfil', 'Sair']);
+    expect(rotulos()).toEqual([
+      'Bíblia',
+      'Quiz',
+      'Comunidade',
+      'Dúvidas',
+      'Avisos',
+      'Perfil',
+      'Sair',
+    ]);
     await user.click(screen.getByTestId('menu-perfil'));
 
     expect(route()).toBe('/perfil');
@@ -133,6 +141,15 @@ describe('u4-extras de ponta a ponta', () => {
       'ranking/Ranking.jsx',
       'ranking/rankingApi.js',
       'ranking/classificacao.js',
+      'feed/Feed.jsx',
+      'feed/Publicar.jsx',
+      'feed/feedApi.js',
+      'amigos/Amigos.jsx',
+      'amigos/amigosApi.js',
+      'batalhas/Batalha.jsx',
+      'batalhas/batalhasApi.js',
+      'duvidas/duvidasApi.js',
+      'avisos/avisosApi.js',
     ];
 
     for (const nome of fontes) {

@@ -330,6 +330,222 @@ p {
   font-size: 1.25rem;
 }
 
+/* Comunidade, dúvidas e avisos ---------------------------------------------------------------- */
+
+/* Abas da Comunidade: links em linha, que passam para a linha de baixo se não couberem. */
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.abas a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-inline: 0.75rem;
+  border-bottom: 3px solid transparent;
+  color: var(--texto-secundario);
+  text-decoration: none;
+  transition: color var(--tempo-toque) ease;
+}
+
+@media (max-width: 575.98px) {
+  .abas {
+    gap: 0;
+  }
+
+  .abas a {
+    padding-inline: 0.5rem;
+  }
+}
+
+.abas a:hover {
+  color: var(--destaque-texto);
+}
+
+.abas a[aria-current='page'] {
+  border-bottom-color: var(--destaque);
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.bloco {
+  margin-bottom: 2.5rem;
+}
+
+.bloco h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+/* Lista separada por linhas finas, sem caixas. */
+.lista-calma {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-calma > li {
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.lista-calma h2,
+.lista-calma h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.lista-calma p {
+  margin-bottom: 0.5rem;
+}
+
+.linha-acao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.acoes,
+.confirmacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nota {
+  color: var(--texto-secundario);
+  font-size: 1rem;
+}
+
+form > .nota {
+  margin: 0.75rem 0 0;
+}
+
+/* Texto escrito pelas pessoas: mantém as linhas e quebra palavras enormes. */
+.texto-livre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.resposta {
+  padding: 0.875rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--certo-fundo);
+  color: var(--certo-texto);
+}
+
+.resposta p {
+  margin: 0;
+}
+
+.foto,
+.previa img {
+  display: block;
+  max-width: 100%;
+  max-height: 30rem;
+  margin-bottom: 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.previa img {
+  max-height: 12rem;
+}
+
+/* O campo de arquivo fica escondido: o contorno do foco aparece no botão que o representa. */
+input[type='file']:focus-visible + label {
+  outline: 3px solid var(--destaque-texto);
+  outline-offset: 2px;
+}
+
+/* Ação discreta, com cara de link e altura de toque. */
+.botao-texto {
+  min-height: 2.75rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--destaque-texto);
+  text-align: start;
+  text-decoration: underline;
+}
+
+.botao-texto:hover {
+  color: var(--texto);
+}
+
+.opcoes {
+  padding: 0.5rem 0 0.5rem 1rem;
+  border-left: 3px solid var(--borda);
+}
+
+.opcoes legend {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+}
+
+.opcao input,
+.alternativa input[type='radio'] {
+  flex-shrink: 0;
+  width: 1.375rem;
+  height: 1.375rem;
+  accent-color: var(--destaque);
+}
+
+.alternativa {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.625rem;
+}
+
+.lado-a-lado {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-select {
+  min-height: 3rem;
+  border-color: var(--contorno);
+  background-color: var(--superficie);
+  color: var(--texto);
+  font-size: 1.125rem;
+}
+
+.contagem,
+.novo {
+  display: inline-block;
+  min-width: 1.625rem;
+  margin-left: 0.375rem;
+  padding: 0.0625rem 0.4375rem;
+  border-radius: 1rem;
+  background-color: var(--destaque-texto);
+  color: var(--fundo);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.novo {
+  margin: 0 0.5rem 0 0;
+}
+
 /* Barra de progresso (quiz e página inicial) */
 
 .barra-progresso {

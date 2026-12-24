@@ -21,6 +21,9 @@ function classifyByRoute(route, status, body) {
   if (route === 'POST /register' && status === 400 && body?.erro === EMAIL_IN_USE_TEXT) {
     return 'email-in-use';
   }
+  if (route === 'POST /login' && status === 403) return 'suspended';
+  if (route === 'POST /password/reset' && status === 400) return 'bad-code';
+  if (route === 'POST /password/forgot' && status === 503) return 'email-off';
   if (route === 'POST /login' && (status === 404 || status === 400)) {
     return 'bad-credentials';
   }
@@ -37,7 +40,7 @@ function classifyByRoute(route, status, body) {
 /**
  * ApiClient: único lugar que fala com a API (ADR-002). Devolve sempre `{ok: true, data}` ou
  * `{ok: false, kind}`, com `kind` em: email-in-use, bad-credentials, session-expired,
- * already-answered, unavailable, unexpected. Nunca lança por causa de uma resposta da API.
+ * already-answered, conflict, suspended, bad-code, email-off, unavailable, unexpected. Nunca lança por causa de uma resposta da API.
  *
  * @param {object} options
  * @param {string} options.baseUrl endereço configurado da API (VITE_API_URL)
@@ -90,6 +93,8 @@ export function createApiClient({
       sessionStore.end('rejected-token', generation);
       return failure('session-expired');
     }
+    // 409: a API entendeu, mas a situação já mudou (batalha encerrada, já aberta...).
+    if (response.status === 409) return failure('conflict');
     if (response.status >= 500) return failure('unavailable');
     return failure('unexpected');
   }
@@ -99,7 +104,7 @@ export function createApiClient({
    * @param {object} options
    * @param {string} [options.method]
    * @param {string} options.path caminho a partir do endereço configurado, ex.: `/login`
-   * @param {unknown} [options.body] vira JSON
+   * @param {unknown} [options.body] vira JSON; um FormData (envio de foto) vai como está
    * @param {boolean} [options.auth] se precisa de login (anexa o token)
    * @param {(state: 'loading' | 'slow') => void} [options.onState] avisos de demora
    * @param {boolean} [options.discardBody] descarta o corpo de uma resposta de sucesso
@@ -131,7 +136,9 @@ export function createApiClient({
       generation = sessionStore.current().generation;
       headers.Authorization = `Bearer ${token}`;
     }
-    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    const arquivo = body instanceof FormData;
+    // Num envio de arquivo é o navegador que escreve o tipo, com a marca que separa as partes.
+    if (body !== undefined && !arquivo) headers['Content-Type'] = 'application/json';
 
     const route = `${method} ${url.pathname.slice(basePath.length) || '/'}`;
     const notify = (state) => {
@@ -158,7 +165,7 @@ export function createApiClient({
       const response = await fetchImpl(url, {
         method,
         headers,
-        body: body === undefined ? undefined : JSON.stringify(body),
+        body: body === undefined || arquivo ? body : JSON.stringify(body),
         signal: controller.signal,
         // NFR5.1: o que vem de chamada com login (nome, e-mail, pontuação, quiz) fica fora do cache
         // HTTP do navegador. Chamadas abertas seguem o cache padrão.
@@ -179,6 +186,11 @@ export function createApiClient({
 
   return {
     request,
+
+    /** Endereço completo de algo público da API, para usar em `<img>`. Sem token. */
+    urlDe(path) {
+      return buildUrl(path).href;
+    },
 
     /** POST /register: devolve só `ok`, sem corpo (NFR5.1). */
     register({ name, email, password }, { onState } = {}) {

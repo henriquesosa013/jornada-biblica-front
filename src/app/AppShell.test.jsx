@@ -16,14 +16,22 @@ describe('AppShell: menu', () => {
     expect(within(menu).queryByRole('button', { name: 'Sair' })).not.toBeInTheDocument();
   });
 
-  it('com sessão mostra Bíblia, Quiz, Ranking, Perfil e Sair', () => {
+  it('com sessão mostra Bíblia, Quiz, Comunidade, Dúvidas, Avisos, Perfil e Sair', () => {
     renderApp({ signedIn: true });
 
     const menu = screen.getByRole('navigation', { name: 'Menu principal' });
     const labels = within(menu)
       .getAllByRole('link')
       .map((link) => link.textContent);
-    expect(labels).toEqual(['Jornada Bíblica', 'Bíblia', 'Quiz', 'Ranking', 'Perfil']);
+    expect(labels).toEqual([
+      'Jornada Bíblica',
+      'Bíblia',
+      'Quiz',
+      'Comunidade',
+      'Dúvidas',
+      'Avisos',
+      'Perfil',
+    ]);
     expect(within(menu).getByRole('button', { name: 'Sair' })).toBeInTheDocument();
   });
 

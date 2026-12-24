@@ -1,0 +1,78 @@
+/* Paleta da Jornada Bíblica: o único lugar com cores escritas. As outras folhas usam só estes nomes.
+   Importado por theme.css.
+
+   As cores marcadas com (paleta) são as da "Nova Paleta: Jornada Bíblica". As outras são tons
+   próximos, criados para o texto ser lido com folga ou para marcar erro, que a paleta não traz.
+   O modo escuro segue a escolha do aparelho da pessoa. */
+
+:root {
+  color-scheme: light dark;
+
+  --fundo: #faf5ee; /* papel marfim quente (paleta) */
+  --superficie: #ffffff; /* branco puro (paleta) */
+  --borda: #e3d9cd; /* trigo suave (paleta) */
+  --texto: #231b17; /* café escuro (paleta) */
+  --texto-secundario: #615248; /* referências (paleta) */
+  --destaque: #c25634; /* terracota intenso (paleta) */
+  --acento: #566e43; /* verde sálvia (paleta) */
+
+  --destaque-toque: #a8472a; /* botão com o mouse em cima ou pressionado */
+  --sobre-destaque: #ffffff;
+  --destaque-texto: #8a371f; /* links e contorno do foco: 7:1 sobre o fundo */
+  --destaque-suave: #f6e6dc; /* fundo do item escolhido */
+  --neutro-suave: #f1e9de; /* mouse em cima */
+  --neutro-forte: #ede5da; /* botão desativado */
+  --contorno: #8c7b6e; /* borda de campo: 3:1 sobre o fundo */
+  --certo-texto: #36482a;
+  --certo-fundo: #e9efe2;
+  --erro: #9b1c2b;
+  --erro-texto: #7a1522;
+  --erro-fundo: #f8e4e4;
+  --sobre-acento: #ffffff;
+
+  /* Cena da página inicial: amanhecer. */
+  --ceu: #f8e2cd;
+  --astro: #e2834f;
+  --colina-longe: #cfc79c;
+  --colina-meio: #93a675;
+  --colina-perto: #566e43;
+  --arvore: #3f5431;
+  --caminho: #f6e9d6;
+  --figura: #3a2a22;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #1a1614; /* espresso profundo (paleta) */
+    --superficie: #25201d; /* sépia escuro (paleta) */
+    --borda: #332b27; /* bordas sutis (paleta) */
+    --texto: #f6f1eb; /* pergaminho claro (paleta) */
+    --texto-secundario: #b8aea4; /* areia suave (paleta) */
+    --destaque: #d46f4d; /* terracota quente (paleta) */
+    --acento: #728a5c; /* verde oliva (paleta) */
+
+    --destaque-toque: #e08563;
+    --sobre-destaque: #1a1614; /* texto claro aqui ficaria em 3:1; o escuro dá 5:1 */
+    --destaque-texto: #efa98f;
+    --destaque-suave: #3d2a22;
+    --neutro-suave: #2c2622;
+    --neutro-forte: #332b27;
+    --contorno: #8a7d73;
+    --certo-texto: #c3d4b3;
+    --certo-fundo: #28301f;
+    --erro: #f2a0a6;
+    --erro-texto: #f5bfc2;
+    --erro-fundo: #3b2022;
+    --sobre-acento: #1a1614;
+
+    /* Cena da página inicial: noite de lua. */
+    --ceu: #2b2325;
+    --astro: #f0dcc0;
+    --colina-longe: #4a4636;
+    --colina-meio: #3a4530;
+    --colina-perto: #2a3322;
+    --arvore: #1e2618;
+    --caminho: #8a7159;
+    --figura: #f6e6d2;
+  }
+}

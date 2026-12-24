@@ -1,0 +1,10 @@
+#!/bin/sh
+# Gancho de pré-envio: roda a verificação completa antes de cada `git push` e recusa o envio se
+# ela falhar. Ativado com `git config core.hooksPath .githooks` (neste repositório apenas).
+# Pode ser contornado com `git push --no-verify`; o GitHub Actions e a
+# Vercel rodam a mesma verificação de novo.
+echo "pre-push: rodando npm run verify (estilo, testes, construção, referências externas, auditoria)..."
+if ! npm run verify; then
+  echo "pre-push: a verificação falhou; o envio foi recusado." >&2
+  exit 1
+fi

@@ -4,6 +4,7 @@ aidlc/active-space
 aidlc/spaces/*/intents/active-intent
 aidlc/.aidlc-clone-id
 aidlc.settings.local.json
+repos.local.json
 aidlc/.aidlc-unit-scope.json
 aidlc/.aidlc-unit-parked
 aidlc/.aidlc-claim-generations.json
@@ -27,3 +28,9 @@ aidlc/diagnostics/
 .aidlc/base-source-listing.tsv
 .claude/settings.local.json
 # END AI-DLC:gitignore
+
+# Front-end (u1-conta)
+node_modules/
+dist/
+coverage/
+.env.local

@@ -1,0 +1,151 @@
+/* Área do Quiz (T6 e T7). Cores sólidas nos estados, sem a opacidade do Bootstrap (NFR4.1). A
+   largura vem de `.tela-estreita`, do tema (NFR3.1, NFR3.2). */
+
+/* Texto longo quebra a linha em vez de abrir rolagem horizontal. */
+.quiz-texto {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.quiz-posicao {
+  margin-bottom: 0.5rem;
+  color: var(--bs-secondary-color);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.quiz-progresso {
+  margin-bottom: 2rem;
+}
+
+.quiz-alternativas {
+  margin-bottom: 1.5rem;
+}
+
+.quiz-alternativas legend {
+  margin-bottom: 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.quiz-alternativa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.5rem;
+  margin-bottom: 0.625rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--contorno);
+  border-radius: 0.5rem;
+  color: var(--bs-body-color);
+  background-color: var(--superficie);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--tempo-toque) ease,
+    border-color var(--tempo-toque) ease;
+}
+
+.quiz-alternativa > .quiz-texto {
+  flex: 1;
+}
+
+.quiz-alternativa input {
+  flex-shrink: 0;
+  width: 1.375rem;
+  height: 1.375rem;
+  accent-color: var(--bs-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quiz-alternativa:hover:not(:has(input[aria-disabled='true'])) {
+    border-color: var(--texto);
+  }
+}
+
+/* O contorno do foco cerca a alternativa inteira, e não só a bolinha. */
+.quiz-alternativa:has(input:focus-visible) {
+  outline: 3px solid var(--destaque-texto);
+  outline-offset: 2px;
+}
+
+.quiz-alternativa input:focus-visible {
+  outline: none;
+}
+
+.quiz-alternativa input[aria-disabled='true'],
+.quiz-alternativa:has(input[aria-disabled='true']) {
+  cursor: default;
+}
+
+.quiz-alternativa.quiz-escolhida {
+  background-color: var(--neutro-forte);
+  border-color: var(--texto);
+}
+
+.quiz-alternativa.quiz-certa {
+  color: var(--certo-texto);
+  background-color: var(--certo-fundo);
+  border-color: var(--acento);
+}
+
+.quiz-alternativa.quiz-errada {
+  color: var(--erro-texto);
+  background-color: var(--erro-fundo);
+  border-color: var(--erro);
+}
+
+.quiz-marca {
+  margin-left: auto;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.quiz-marca + .quiz-marca {
+  margin-left: 0;
+}
+
+/* Retorno da resposta: só texto, grande e com ícone. As cores já estão nas alternativas. */
+.quiz-caixa {
+  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.quiz-caixa-acertou {
+  color: var(--certo-texto);
+}
+
+.quiz-caixa-errou {
+  color: var(--erro);
+}
+
+/* Botão parado durante o envio ou depois de uma falha: mesma cara do desativado do tema. */
+.quiz-botao.btn-primary[aria-disabled='true'] {
+  --bs-btn-color: var(--texto-secundario);
+  --bs-btn-bg: var(--neutro-forte);
+  --bs-btn-border-color: var(--neutro-forte);
+  --bs-btn-hover-color: var(--texto-secundario);
+  --bs-btn-hover-bg: var(--neutro-forte);
+  --bs-btn-hover-border-color: var(--neutro-forte);
+  --bs-btn-active-color: var(--texto-secundario);
+  --bs-btn-active-bg: var(--neutro-forte);
+  --bs-btn-active-border-color: var(--neutro-forte);
+  transform: none;
+}
+
+/* Largura fixa: o botão não muda de tamanho quando o texto muda. */
+.quiz-botao {
+  min-width: 13rem;
+}
+
+@media (max-width: 575.98px) {
+  .quiz-botao {
+    width: 100%;
+  }
+}

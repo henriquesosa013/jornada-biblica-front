@@ -1,0 +1,454 @@
+@import './cores.css';
+
+/* Tema da Jornada Bíblica sobre as variáveis do Bootstrap. Importado em um só lugar
+   (src/main.jsx), depois do CSS do Bootstrap.
+
+   Feito para idosos, adultos e adolescentes: texto grande, uma coisa de cada vez, áreas de toque
+   de pelo menos 48 px, cores quentes com bom contraste e nada que se mexa sozinho.
+   Medidas em rem: acompanham o tamanho de letra que a pessoa escolheu no navegador. */
+
+:root {
+  scroll-behavior: auto; /* o Bootstrap liga a rolagem animada; aqui trocar de tela é instantâneo */
+
+  --bs-primary: var(--destaque);
+  --bs-body-color: var(--texto);
+  --bs-secondary-color: var(--texto-secundario);
+  --bs-emphasis-color: var(--texto);
+  --bs-body-bg: var(--fundo);
+  --bs-border-color: var(--borda);
+  --bs-border-radius: 0.5rem;
+  --bs-body-font-size: 1.125rem;
+  --bs-body-line-height: 1.6;
+  --bs-form-invalid-color: var(--erro);
+  --bs-form-invalid-border-color: var(--erro);
+
+  --letra-leitura: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+
+  /* Movimento: curto e calmo, sempre entre 120 e 200 ms. */
+  --tempo-toque: 120ms;
+  --tempo-entrada: 180ms;
+  --saida-suave: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+a {
+  color: var(--destaque-texto);
+}
+
+a:hover {
+  color: var(--texto);
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+h1 {
+  font-family: var(--letra-leitura);
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Telas de uma coluna: conteúdo no centro, com linhas curtas. */
+.tela-estreita {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.tela-formulario {
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+/* Botões ------------------------------------------------------------------------------------ */
+
+.btn {
+  --bs-btn-padding-x: 1.25rem;
+  --bs-btn-padding-y: 0.625rem;
+  /* 19 px em negrito: com esse tamanho o branco sobre o terracota da paleta (4,49:1) passa na WCAG
+     com folga (letra grande pede 3:1). Não diminuir. */
+  --bs-btn-font-size: 1.1875rem;
+  --bs-btn-font-weight: 700;
+  --bs-btn-border-radius: 0.5rem;
+  --bs-btn-box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  touch-action: manipulation;
+  transition:
+    background-color var(--tempo-toque) ease,
+    border-color var(--tempo-toque) ease,
+    color var(--tempo-toque) ease,
+    transform var(--tempo-toque) var(--saida-suave);
+}
+
+.btn-lg {
+  --bs-btn-padding-x: 1.75rem;
+  min-height: 3.5rem;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Desativado parece parado, não apagado: texto legível e sem a opacidade do Bootstrap. */
+.btn-primary {
+  --bs-btn-color: var(--sobre-destaque);
+  --bs-btn-bg: var(--destaque);
+  --bs-btn-border-color: var(--destaque);
+  --bs-btn-hover-color: var(--sobre-destaque);
+  --bs-btn-hover-bg: var(--destaque-toque);
+  --bs-btn-hover-border-color: var(--destaque-toque);
+  --bs-btn-active-color: var(--sobre-destaque);
+  --bs-btn-active-bg: var(--destaque-toque);
+  --bs-btn-active-border-color: var(--destaque-toque);
+  --bs-btn-disabled-color: var(--texto-secundario);
+  --bs-btn-disabled-bg: var(--neutro-forte);
+  --bs-btn-disabled-border-color: var(--neutro-forte);
+  --bs-btn-disabled-opacity: 1;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--destaque-texto);
+  --bs-btn-border-color: var(--destaque-texto);
+  --bs-btn-hover-color: var(--texto);
+  --bs-btn-hover-bg: var(--neutro-suave);
+  --bs-btn-hover-border-color: var(--destaque-texto);
+  --bs-btn-active-color: var(--texto);
+  --bs-btn-active-bg: var(--neutro-forte);
+  --bs-btn-active-border-color: var(--destaque-texto);
+  --bs-btn-disabled-color: var(--texto-secundario);
+  --bs-btn-disabled-bg: var(--neutro-forte);
+  --bs-btn-disabled-border-color: var(--neutro-forte);
+  --bs-btn-disabled-opacity: 1;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--texto-secundario);
+  --bs-btn-border-color: var(--contorno);
+  --bs-btn-hover-color: var(--texto);
+  --bs-btn-hover-bg: var(--neutro-suave);
+  --bs-btn-hover-border-color: var(--contorno);
+  --bs-btn-active-color: var(--texto);
+  --bs-btn-active-bg: var(--neutro-forte);
+  --bs-btn-active-border-color: var(--contorno);
+  --bs-btn-disabled-color: var(--texto-secundario);
+  --bs-btn-disabled-bg: var(--neutro-forte);
+  --bs-btn-disabled-border-color: var(--neutro-forte);
+  --bs-btn-disabled-opacity: 1;
+}
+
+/* No toque, o navegador mantém o "mouse em cima" depois de tocar: o botão ficaria pintado. */
+@media (hover: none) {
+  .btn-outline-primary:hover:not(:active),
+  .btn-outline-secondary:hover:not(:active) {
+    background-color: transparent;
+  }
+}
+
+/* Menu -------------------------------------------------------------------------------------- */
+
+.navbar {
+  --bs-navbar-color: var(--texto-secundario);
+  --bs-navbar-hover-color: var(--destaque-texto);
+  --bs-navbar-active-color: var(--texto);
+  --bs-navbar-brand-color: var(--texto);
+  --bs-navbar-brand-hover-color: var(--destaque-texto);
+  --bs-navbar-brand-font-size: 1.25rem;
+  --bs-navbar-padding-y: 0.5rem;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+/* Em tela estreita o menu desce para a linha de baixo, inteiro: nada fica escondido em um botão. */
+.navbar > .container {
+  flex-wrap: wrap;
+}
+
+.navbar-brand {
+  padding-block: 0.5rem;
+  font-family: var(--letra-leitura);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.navbar .navbar-nav {
+  flex-wrap: wrap;
+  margin-inline: -0.5rem;
+}
+
+.navbar .nav-link {
+  padding: 0.625rem 0.5rem;
+  transition: color var(--tempo-toque) ease;
+}
+
+/* Item de menu atual: sublinhado e negrito, para não depender só de cor (AC1.4.4). */
+.navbar .nav-link[aria-current='page'] {
+  color: var(--bs-navbar-active-color);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--bs-primary);
+  text-underline-offset: 0.4em;
+  text-decoration-thickness: 3px;
+}
+
+/* Botão "Sair" do menu: parece um item de menu, mas é um botão. */
+.navbar .nav-link.nav-button {
+  background: none;
+  border: 0;
+}
+
+@media (min-width: 768px) {
+  .navbar .nav-link {
+    padding-inline: 0.875rem;
+  }
+}
+
+/* Formulários e avisos ---------------------------------------------------------------------- */
+
+.form-label {
+  font-weight: 600;
+}
+
+.form-control {
+  min-height: 3rem;
+  font-size: 1.125rem;
+  color: var(--texto);
+  background-color: var(--superficie);
+  border-color: var(--contorno);
+  transition: border-color var(--tempo-toque) ease;
+}
+
+.form-control:focus {
+  color: var(--texto);
+  background-color: var(--superficie);
+  border-color: var(--destaque-texto);
+  box-shadow: 0 0 0 1px var(--destaque-texto);
+}
+
+/* O texto do erro já diz o que houve; o ícone do Bootstrap dentro do campo só repetia. */
+.form-control.is-invalid {
+  padding-right: 0.75rem;
+  background-image: none;
+}
+
+.form-control.is-invalid:focus {
+  box-shadow: 0 0 0 1px var(--bs-form-invalid-border-color);
+}
+
+.invalid-feedback {
+  font-size: 1rem;
+}
+
+.alert {
+  padding: 0.875rem 1rem;
+  border: 0;
+}
+
+.alert-success {
+  --bs-alert-color: var(--certo-texto);
+  --bs-alert-bg: var(--certo-fundo);
+}
+
+.alert-danger {
+  --bs-alert-color: var(--erro-texto);
+  --bs-alert-bg: var(--erro-fundo);
+}
+
+.alert-info {
+  --bs-alert-color: var(--texto);
+  --bs-alert-bg: var(--neutro-forte);
+}
+
+.alert a {
+  color: inherit;
+}
+
+/* Link no fim de uma frase, com altura de toque. */
+.link-toque {
+  display: inline-block;
+  padding: 0.625rem 0.25rem;
+}
+
+/* Tabela do ranking e dados do perfil --------------------------------------------------------- */
+
+.tabela-calma {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--texto);
+  --bs-table-border-color: var(--borda);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela-calma > :not(caption) > * > * {
+  padding: 0.75rem 0.5rem;
+}
+
+.tabela-calma thead th {
+  color: var(--bs-secondary-color);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.tabela-calma tbody th,
+.tabela-calma tfoot th {
+  font-weight: 400;
+}
+
+.tabela-calma .linha-voce > * {
+  font-weight: 700;
+  background-color: var(--destaque-suave);
+}
+
+.dados {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+}
+
+.dados dt {
+  padding-top: 0.875rem;
+  color: var(--bs-secondary-color);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.dados dd {
+  margin: 0;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--bs-border-color);
+  font-size: 1.25rem;
+}
+
+/* Barra de progresso (quiz e página inicial) */
+
+.barra-progresso {
+  display: block;
+  width: 100%;
+  height: 0.375rem;
+  appearance: none;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: var(--bs-border-color);
+}
+
+.barra-progresso::-webkit-progress-bar {
+  background-color: var(--bs-border-color);
+}
+
+.barra-progresso::-webkit-progress-value {
+  background-color: var(--bs-primary);
+}
+
+.barra-progresso::-moz-progress-bar {
+  background-color: var(--bs-primary);
+}
+
+/* Movimento ----------------------------------------------------------------------------------
+   Só o que aparece em resposta à pessoa (aviso, resultado, versículo) surge aos poucos, uma vez.
+   Trocar de tela, abrir capítulo e escolher na lista são instantâneos. */
+
+.surge {
+  transition:
+    opacity var(--tempo-entrada) var(--saida-suave),
+    transform var(--tempo-entrada) var(--saida-suave);
+}
+
+@starting-style {
+  .surge {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* Quem pede menos movimento continua com a mudança de cor e o aparecer, sem nada sair do lugar. */
+@media (prefers-reduced-motion: reduce) {
+  .btn:active {
+    transform: none;
+  }
+
+  @starting-style {
+    .surge {
+      transform: none;
+    }
+  }
+}
+
+/* Página ------------------------------------------------------------------------------------- */
+
+/* NFR3.2: contêiner central de no máximo 1140 px. O padrão do Bootstrap 5 chega a 1320 px a
+   partir de 1400 px; aqui as faixas xl e xxl voltam a 1140 px. */
+@media (min-width: 1200px) {
+  .container,
+  .container-sm,
+  .container-md,
+  .container-lg,
+  .container-xl {
+    max-width: 1140px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .container,
+  .container-sm,
+  .container-md,
+  .container-lg,
+  .container-xl,
+  .container-xxl {
+    max-width: 1140px;
+  }
+}
+
+.pagina {
+  padding-block: 1.5rem 4rem;
+}
+
+@media (min-width: 768px) {
+  .pagina {
+    padding-top: 3rem;
+  }
+}
+
+/* NFR4.2: foco visível em todos os elementos que recebem foco pelo teclado. Depois de um clique
+   ou toque, o foco posto por programa em um título não desenha contorno. */
+:focus-visible {
+  outline: 3px solid var(--destaque-texto);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* NFR4.4: "Pular para o conteúdo" só aparece quando recebe foco. */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -5rem;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  background: var(--texto);
+  color: var(--fundo);
+  border-radius: 0.5rem;
+  text-decoration: underline;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+  color: var(--fundo);
+}
+
+main:focus {
+  outline: none;
+}

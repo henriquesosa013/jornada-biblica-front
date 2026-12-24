@@ -1,0 +1,21 @@
+/* Versículo da página inicial (T1): na única superfície destacada do site. Só recursos do próprio navegador
+   (NFR5.7). Importado por VersiculoDoDia.jsx. */
+
+.versiculo-cartao {
+  padding: 1.5rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  background-color: var(--superficie);
+}
+
+.versiculo-titulo {
+  color: var(--bs-secondary-color);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.versiculo-cartao blockquote {
+  font-family: var(--letra-leitura);
+  font-size: 1.5rem;
+  line-height: 1.5;
+}

@@ -1,0 +1,144 @@
+/* Regras da área Bíblia (T5). Só recursos do próprio navegador; nada de fonte, ícone ou estilo
+   externo (NFR5.7). Importado por BibleArea.jsx. */
+
+/* Tela estreita: um passo de cada vez (livro, depois capítulo, depois texto). O passo vem do
+   endereço, então o "voltar" do navegador também volta um passo. */
+.bible-grid:not([data-passo='livros']) .bible-column-livros,
+.bible-grid:not([data-passo='capitulos']) .bible-column-capitulos,
+.bible-grid:not([data-passo='texto']) .bible-column-texto {
+  display: none;
+}
+
+.bible-voltar {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding-block: 0.625rem;
+}
+
+/* A faixa é em `em` (62em = 992 px com a letra padrão): quem aumenta a letra do navegador passa a
+   ver um passo de cada vez, em vez de três colunas espremidas.
+   NFR3.1: no computador, três colunas. `min-width: 0` impede que texto longo empurre a página. */
+@media (min-width: 62em) {
+  .bible-grid {
+    display: grid;
+    grid-template-columns: 14rem 13rem minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .bible-grid[data-passo] .bible-column {
+    display: block;
+  }
+
+  .bible-so-em-passos {
+    display: none;
+  }
+
+  /* Livros e Capítulos rolam por dentro e acompanham a leitura; o Texto rola com a página. */
+  .bible-column-scroll {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 16rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+.bible-column {
+  min-width: 0;
+}
+
+.bible-column h2 {
+  font-weight: 600;
+}
+
+/* Item de livro e botão de capítulo: o escolhido tem fundo, cor, negrito e a marca "✓",
+   para não depender só da cor (NFR4.1). */
+.bible-item {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  color: var(--bs-body-color);
+  background: none;
+  border: 0;
+  border-radius: 0.5rem;
+  touch-action: manipulation;
+  transition: background-color var(--tempo-toque) ease;
+}
+
+/* Dentro de uma lista que rola, o contorno do foco fica por dentro para não ser cortado. */
+.bible-item:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bible-item:hover {
+    background: var(--neutro-suave);
+  }
+}
+
+.bible-item:active {
+  background: var(--destaque-suave);
+}
+
+.bible-item[aria-current='true'] {
+  color: var(--destaque-texto);
+  background: var(--destaque-suave);
+  font-weight: 700;
+}
+
+.bible-mark {
+  margin-left: 0.25rem;
+}
+
+.bible-chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+  gap: 0.25rem;
+}
+
+.bible-item-chapter {
+  padding-inline: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Leitura: letra com serifa, maior, e linhas de até 65 caracteres (NFR3.2 pede até 70). */
+.bible-verses {
+  max-width: 65ch;
+  font-family: var(--letra-leitura);
+  font-size: 1.25rem;
+  line-height: 1.75;
+}
+
+.bible-heading {
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.bible-verse {
+  margin-bottom: 0.75rem;
+}
+
+.bible-verse-number {
+  margin-right: 0.125rem;
+  color: var(--bs-secondary-color);
+  font-family: var(--bs-body-font-family);
+  font-size: 1rem;
+}
+
+.bible-nav {
+  flex-wrap: wrap;
+  max-width: 40rem;
+}
+
+@media (max-width: 575.98px) {
+  .bible-nav .btn {
+    flex: 1;
+    padding-inline: 0.5rem;
+  }
+}

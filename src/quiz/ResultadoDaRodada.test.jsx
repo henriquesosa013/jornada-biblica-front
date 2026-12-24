@@ -66,6 +66,19 @@ describe('ResultadoDaRodada', () => {
     expect(await screen.findByTestId('quiz-pontuacao')).toHaveTextContent('Pontuação total: 12');
   });
 
+  it.each([
+    [3, 3, 3, 'Rodada perfeita!'],
+    [2, 3, 2, 'Muito bem! Continue assim.'],
+    [0, 2, 0, 'Cada rodada ensina um pouco mais. Tente outra!'],
+  ])('%i de %i: acende %i lâmpadas e diz "%s"', async (certas, contadas, acesas, recado) => {
+    renderizar({ acertos: certas, contadas, fora: 3 - contadas });
+    const lampadas = screen.getByTestId('quiz-lampadas');
+    expect(lampadas.children).toHaveLength(contadas);
+    expect(lampadas.querySelectorAll('.quiz-lampada-acesa')).toHaveLength(acesas);
+    expect(screen.getByTestId('quiz-recado')).toHaveTextContent(recado);
+    await screen.findByTestId('quiz-pontuacao');
+  });
+
   it('nota das perguntas fora da conta no singular, no plural e com nenhuma contada', async () => {
     const um = renderizar({ acertos: 1, contadas: 2, fora: 1 });
     expect(screen.getByTestId('quiz-fora-da-conta')).toHaveTextContent(

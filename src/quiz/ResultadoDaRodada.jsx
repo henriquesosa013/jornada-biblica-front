@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Button } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import EstadoDaChamada from '../shared/ui/EstadoDaChamada.jsx';
+import Lampadas from './Lampadas.jsx';
 import { lerPontuacao } from './quizApi.js';
 
 // Leitura da pontuação total, no mesmo padrão do `useApiList` da Bíblia: o resultado guardado leva
@@ -45,6 +46,13 @@ function textoForaDaConta(fora) {
     : `${fora} perguntas não entraram na contagem.`;
 }
 
+function recadoDe(acertos, contadas) {
+  if (contadas === 0) return null;
+  if (acertos === contadas) return 'Rodada perfeita!';
+  if (acertos === 0) return 'Cada rodada ensina um pouco mais. Tente outra!';
+  return 'Muito bem! Continue assim.';
+}
+
 /**
  * Fim da rodada (T7): acertos, perguntas fora da conta, pontuação total e os dois caminhos. A
  * pontuação só é pedida quando esta parte aparece, para incluir todas as respostas da rodada.
@@ -58,6 +66,7 @@ export default function ResultadoDaRodada({
   tituloRef,
 }) {
   const pontuacao = usePontuacao(apiClient);
+  const recado = recadoDe(acertos, contadas);
 
   function tentarPontuacao() {
     // O botão acionado some; o foco vai para o título antes (NFR4.2).
@@ -70,11 +79,19 @@ export default function ResultadoDaRodada({
       <h2 className="quiz-posicao" tabIndex={-1} ref={tituloRef} data-testid="quiz-fim">
         Fim da rodada
       </h2>
-      <p className="fs-3 fw-semibold" data-testid="quiz-acertos">
-        {contadas === 0
-          ? 'Nenhuma pergunta entrou na contagem desta rodada.'
-          : `Você acertou ${acertos} de ${contadas}`}
-      </p>
+      <div className="quiz-placar">
+        <Lampadas acesas={acertos} total={contadas} />
+        <p className="quiz-placar-acertos" data-testid="quiz-acertos">
+          {contadas === 0
+            ? 'Nenhuma pergunta entrou na contagem desta rodada.'
+            : `Você acertou ${acertos} de ${contadas}`}
+        </p>
+        {recado ? (
+          <p className="mb-0" data-testid="quiz-recado">
+            {recado}
+          </p>
+        ) : null}
+      </div>
       {fora > 0 ? <p data-testid="quiz-fora-da-conta">{textoForaDaConta(fora)}</p> : null}
 
       <div className="mb-4">

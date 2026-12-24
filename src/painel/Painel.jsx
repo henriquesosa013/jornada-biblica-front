@@ -33,7 +33,7 @@ export default function Painel() {
   return (
     <section className="tela-estreita" aria-labelledby="titulo-painel" data-testid="tela-painel">
       <h1 id="titulo-painel">Painel</h1>
-      <EstadoDaChamada state={estado} onRetry={tentarDeNovo}>
+      <EstadoDaChamada esboco="lista" state={estado} onRetry={tentarDeNovo}>
         {admin ? (
           <>
             <Abas rotulo="Painel" abas={ABAS} />

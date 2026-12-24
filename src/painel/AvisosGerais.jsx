@@ -56,7 +56,7 @@ export default function AvisosGerais() {
         {falha ? (
           <AvisoNaTela variant="error">Não foi possível apagar. Tente de novo.</AvisoNaTela>
         ) : null}
-        <EstadoDaChamada state={estado} onRetry={tentarDeNovo}>
+        <EstadoDaChamada esboco="texto" state={estado} onRetry={tentarDeNovo}>
           {gerais.length === 0 ? <p>Nenhum aviso recente.</p> : null}
           <ul className="lista-calma">
             {gerais.map((aviso) => (

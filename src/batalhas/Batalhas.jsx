@@ -101,6 +101,7 @@ export default function Batalhas() {
           </AvisoNaTela>
         ) : null}
         <EstadoDaChamada
+          esboco="lista"
           state={estado}
           onRetry={() => {
             tituloRef.current?.focus();

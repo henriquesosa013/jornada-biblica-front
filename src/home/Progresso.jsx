@@ -23,7 +23,7 @@ export default function Progresso({ estado, dados, onRetry }) {
       data-testid="inicio-progresso"
     >
       <h2 id="titulo-progresso">Seu progresso</h2>
-      <EstadoDaChamada state={estado} onRetry={onRetry}>
+      <EstadoDaChamada esboco="lista" state={estado} onRetry={onRetry}>
         {dados ? (
           <>
             <dl className="inicio-numeros">

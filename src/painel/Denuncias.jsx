@@ -36,7 +36,7 @@ export default function Denuncias() {
       </h2>
       <p>Com 3 denúncias, a publicação some do feed até você decidir.</p>
       {falha ? <AvisoNaTela variant="error">Não deu certo. Tente de novo.</AvisoNaTela> : null}
-      <EstadoDaChamada state={estado} onRetry={tentarDeNovo}>
+      <EstadoDaChamada esboco="texto" state={estado} onRetry={tentarDeNovo}>
         {dados?.length === 0 ? <p data-testid="sem-denuncias">Nenhuma denúncia.</p> : null}
         <ul className="lista-calma">
           {dados?.map((denuncia) => {

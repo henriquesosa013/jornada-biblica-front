@@ -31,6 +31,7 @@ export default function Avisos() {
         Avisos
       </h1>
       <EstadoDaChamada
+        esboco="texto"
         state={estado}
         onRetry={() => {
           tituloRef.current?.focus();

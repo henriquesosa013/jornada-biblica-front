@@ -55,7 +55,7 @@ export default function Perfil() {
       <h1 id="titulo-perfil" tabIndex={-1} ref={tituloRef} data-testid="perfil-titulo">
         Perfil
       </h1>
-      <EstadoDaChamada state={estado} onRetry={repetir}>
+      <EstadoDaChamada esboco="lista" state={estado} onRetry={repetir}>
         {perfil ? (
           <dl className="dados" data-testid="perfil-dados">
             <dt>Nome</dt>

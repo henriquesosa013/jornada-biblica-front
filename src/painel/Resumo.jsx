@@ -39,7 +39,7 @@ export default function Resumo() {
   const { estado, dados, tentarDeNovo } = useCarregar(carregar);
 
   return (
-    <EstadoDaChamada state={estado} onRetry={tentarDeNovo}>
+    <EstadoDaChamada esboco="lista" state={estado} onRetry={tentarDeNovo}>
       {dados ? (
         <>
           <section className="bloco">

@@ -89,6 +89,7 @@ export default function Amigos() {
         </AvisoNaTela>
       ) : null}
       <EstadoDaChamada
+        esboco="lista"
         state={estado}
         onRetry={() => {
           tituloRef.current?.focus();

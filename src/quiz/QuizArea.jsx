@@ -130,7 +130,8 @@ export default function QuizArea() {
       </h1>
       {fase === 'carregando' || fase === 'erro-rodada' ? (
         <EstadoDaChamada
-          state={fase === 'erro-rodada' ? 'error' : (aviso ?? 'ready')}
+          esboco="lista"
+          state={fase === 'erro-rodada' ? 'error' : (aviso ?? 'pendente')}
           onRetry={() => pedirRodada('tentar-carregar')}
         />
       ) : null}

@@ -627,6 +627,45 @@ input[type='file']:focus-visible + label {
   }
 }
 
+/* Esboço do que está chegando: parado, sem brilho passando. Só aparece se a espera durar um
+   pouco, para uma resposta rápida não piscar. */
+.esboco {
+  display: grid;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  transition: opacity var(--tempo-entrada) ease var(--tempo-toque);
+}
+
+.esboco span {
+  height: 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--neutro-forte);
+}
+
+.esboco-lista {
+  gap: 1.75rem;
+}
+
+.esboco-grade {
+  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+  gap: 0.25rem;
+}
+
+.esboco-grade span {
+  height: 3rem;
+}
+
+.chega {
+  transition: opacity var(--tempo-entrada) ease;
+}
+
+@starting-style {
+  .esboco,
+  .chega {
+    opacity: 0;
+  }
+}
+
 /* Quem pede menos movimento continua com a mudança de cor e o aparecer, sem nada sair do lugar. */
 @media (prefers-reduced-motion: reduce) {
   .btn:active {

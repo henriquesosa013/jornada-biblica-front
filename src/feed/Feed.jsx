@@ -98,6 +98,7 @@ export default function Feed() {
       </h1>
       <Publicar onPublicado={recomecar} />
       <EstadoDaChamada
+        esboco="texto"
         state={estado}
         onRetry={() => {
           tituloRef.current?.focus();

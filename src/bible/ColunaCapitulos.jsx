@@ -45,6 +45,7 @@ export default function ColunaCapitulos({
         </p>
       ) : (
         <EstadoDaChamada
+          esboco="grade"
           state={estado}
           onRetry={onRetry}
           emptyText="Nenhum capítulo encontrado para este livro."

@@ -66,6 +66,7 @@ export default function ColunaTexto({
           </div>
           <div className="bible-verses" data-letra={letra} data-testid="versiculos">
             <EstadoDaChamada
+              esboco="texto"
               state={estado}
               onRetry={onRetry}
               emptyText="Nenhum versículo encontrado para este capítulo."

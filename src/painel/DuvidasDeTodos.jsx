@@ -35,7 +35,7 @@ export default function DuvidasDeTodos() {
       <h2 tabIndex={-1} ref={tituloRef}>
         Dúvidas de todos
       </h2>
-      <EstadoDaChamada state={estado} onRetry={tentarDeNovo}>
+      <EstadoDaChamada esboco="texto" state={estado} onRetry={tentarDeNovo}>
         {ordenadas.length === 0 ? <p>Ninguém enviou dúvidas.</p> : null}
         <ul className="lista-calma">
           {ordenadas.map((duvida) => (

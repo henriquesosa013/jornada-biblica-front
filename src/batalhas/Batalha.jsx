@@ -218,6 +218,7 @@ export default function Batalha() {
         {batalha ? `Batalha com ${batalha.adversario}` : 'Batalha'}
       </h1>
       <EstadoDaChamada
+        esboco="texto"
         state={estado}
         onRetry={() => {
           tituloRef.current?.focus();

@@ -32,7 +32,7 @@ export default function ListaComBusca({ label, lista, onFiltrar, vazio, children
           {extra}
         </div>
       </Form>
-      <EstadoDaChamada state={estado} onRetry={tentarDeNovo}>
+      <EstadoDaChamada esboco="lista" state={estado} onRetry={tentarDeNovo}>
         {dados ? (
           <>
             <p className="nota" role="status">

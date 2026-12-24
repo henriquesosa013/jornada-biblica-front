@@ -18,6 +18,12 @@
   line-height: 1;
 }
 
+.versiculo-esboco .esboco {
+  max-width: 44rem;
+  margin-inline: auto;
+  justify-items: center;
+}
+
 .inicio .versiculo-titulo {
   margin-bottom: 1rem;
   color: var(--texto-secundario);

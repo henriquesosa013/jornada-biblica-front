@@ -44,6 +44,7 @@ export default function Duvidas() {
       <section className="bloco">
         <h2>Minhas dúvidas</h2>
         <EstadoDaChamada
+          esboco="texto"
           state={estado}
           onRetry={() => {
             tituloRef.current?.focus();

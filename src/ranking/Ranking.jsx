@@ -120,7 +120,12 @@ export default function Ranking() {
       <h1 id="titulo-ranking" tabIndex={-1} ref={tituloRef} data-testid="ranking-titulo">
         Ranking
       </h1>
-      <EstadoDaChamada state={estado} onRetry={repetir} emptyText="Ninguém pontuou ainda.">
+      <EstadoDaChamada
+        esboco="lista"
+        state={estado}
+        onRetry={repetir}
+        emptyText="Ninguém pontuou ainda."
+      >
         {pessoas ? <Tabela pessoas={pessoas} meuId={meuId} /> : null}
       </EstadoDaChamada>
     </section>

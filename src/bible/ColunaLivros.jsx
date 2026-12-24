@@ -26,7 +26,12 @@ export default function ColunaLivros({
       <h2 id="coluna-livros-titulo" className="h5" tabIndex={-1} ref={tituloRef}>
         Livros
       </h2>
-      <EstadoDaChamada state={estado} onRetry={onRetry} emptyText="Nenhum livro encontrado.">
+      <EstadoDaChamada
+        esboco="lista"
+        state={estado}
+        onRetry={onRetry}
+        emptyText="Nenhum livro encontrado."
+      >
         <ul className="list-unstyled mb-0" aria-labelledby="coluna-livros-titulo">
           {livros.map((nome, indice) => {
             const atual = nome === livroAtual;

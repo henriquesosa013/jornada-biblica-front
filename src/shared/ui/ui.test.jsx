@@ -166,3 +166,27 @@ describe('ErrorBoundary', () => {
     ).toBe(true);
   });
 });
+
+describe('esboço enquanto carrega', () => {
+  it('aparece na espera, escondido do leitor de tela, e sai quando o conteúdo ou o erro chega', () => {
+    const { rerender } = render(<EstadoDaChamada state="pendente" esboco="texto" />);
+    expect(screen.getByTestId('esboco')).toHaveAttribute('aria-hidden', 'true');
+    rerender(<EstadoDaChamada state="loading" esboco="texto" />);
+    expect(screen.getByTestId('esboco')).toBeInTheDocument();
+    expect(screen.getByTestId('estado-carregando')).toHaveTextContent('Carregando…');
+    rerender(<EstadoDaChamada state="error" esboco="texto" />);
+    expect(screen.queryByTestId('esboco')).not.toBeInTheDocument();
+    rerender(
+      <EstadoDaChamada state="ready" esboco="texto">
+        <p>Conteúdo pronto</p>
+      </EstadoDaChamada>,
+    );
+    expect(screen.queryByTestId('esboco')).not.toBeInTheDocument();
+    expect(screen.getByText('Conteúdo pronto')).toBeInTheDocument();
+  });
+
+  it('sem `esboco`, a espera continua como antes', () => {
+    render(<EstadoDaChamada state="loading" />);
+    expect(screen.queryByTestId('esboco')).not.toBeInTheDocument();
+  });
+});

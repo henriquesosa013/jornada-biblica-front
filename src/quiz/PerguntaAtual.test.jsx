@@ -1,5 +1,5 @@
 // Pergunta e caixa de resultado, pela área montada com o ApiClient de verdade e a API simulada.
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { StrictMode } from 'react';
@@ -53,8 +53,9 @@ describe('PerguntaAtual: pergunta e caixa de resultado', () => {
     expect(progresso).toHaveAttribute('value', '1');
     expect(progresso).toHaveAttribute('max', '3');
     expect(screen.getByRole('group', { name: 'Quem construiu a arca?' })).toBeInTheDocument();
-    expect(screen.getAllByRole('radio')).toHaveLength(4);
-    for (const opcao of screen.getAllByRole('radio')) expect(opcao).not.toBeChecked();
+    expect(within(screen.getByRole('main')).getAllByRole('radio')).toHaveLength(4);
+    for (const opcao of within(screen.getByRole('main')).getAllByRole('radio'))
+      expect(opcao).not.toBeChecked();
     expect(botao()).toHaveTextContent('Responder');
     expect(botao()).toBeDisabled();
 
@@ -178,7 +179,7 @@ describe('PerguntaAtual: pergunta e caixa de resultado', () => {
     await user.click(radio('Noé'));
     await user.click(botao());
 
-    for (const opcao of screen.getAllByRole('radio')) {
+    for (const opcao of within(screen.getByRole('main')).getAllByRole('radio')) {
       expect(opcao).toHaveAttribute('aria-disabled', 'true');
       expect(opcao).not.toBeDisabled();
     }

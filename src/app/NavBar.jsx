@@ -2,6 +2,7 @@ import { Container, Nav, Navbar } from 'react-bootstrap';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useServices, useSession } from '../shared/services.jsx';
 import { menuItemsFor } from './areas.js';
+import Marca from './Marca.jsx';
 import { useMenu } from './useMenu.js';
 
 // Número ao lado do item. O leitor de tela ouve a frase, e não só o número.
@@ -42,6 +43,7 @@ export default function NavBar() {
     <Navbar expand aria-label="Menu principal">
       <Container>
         <Navbar.Brand as={Link} to="/" data-testid="menu-marca">
+          <Marca />
           Jornada Bíblica
         </Navbar.Brand>
         <Nav>

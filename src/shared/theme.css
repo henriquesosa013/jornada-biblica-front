@@ -177,10 +177,34 @@ p {
 }
 
 .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
   padding-block: 0.5rem;
   font-family: var(--letra-leitura);
   font-weight: 700;
   letter-spacing: -0.01em;
+}
+
+/* O símbolo: sempre um quadro do céu com o sol, a colina e o caminho. */
+.marca {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.625rem;
+  background-color: var(--ceu);
+}
+
+.marca-sol {
+  fill: var(--astro);
+}
+
+.marca-colina {
+  fill: var(--colina-perto);
+}
+
+.marca-caminho {
+  fill: var(--caminho);
 }
 
 .navbar .navbar-nav {

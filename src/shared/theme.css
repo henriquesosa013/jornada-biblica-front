@@ -207,6 +207,21 @@ p {
   fill: var(--caminho);
 }
 
+/* No computador o menu acompanha a rolagem. No celular ele ocupa duas linhas e tiraria espaço da
+   leitura: fica no topo da página. */
+@media (min-width: 62em) {
+  :root {
+    scroll-padding-top: 5rem;
+  }
+
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    background-color: var(--fundo);
+  }
+}
+
 .navbar .navbar-nav {
   flex-wrap: wrap;
   margin-inline: -0.5rem;

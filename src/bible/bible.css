@@ -37,7 +37,7 @@
   /* Livros e Capítulos rolam por dentro e acompanham a leitura; o Texto rola com a página. */
   .bible-column-scroll {
     position: sticky;
-    top: 1rem;
+    top: 5.5rem; /* abaixo do menu, que acompanha a rolagem */
     max-height: calc(100vh - 16rem);
     overflow-y: auto;
     scrollbar-width: thin;

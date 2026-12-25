@@ -7,6 +7,11 @@ import { useAcao } from '../shared/useAcao.js';
 import { publicar } from './feedApi.js';
 import { reduzirFoto } from './reduzirFoto.js';
 
+const FALHAS = {
+  limit: 'Você já publicou 10 vezes hoje. Volte amanhã para publicar mais.',
+  'photo-limit': 'Você já enviou 5 fotos hoje. Tire a foto para publicar só o texto.',
+};
+
 /** Formulário de uma nova publicação, com foto opcional. */
 export default function Publicar({ onPublicado }) {
   const { apiClient } = useServices();
@@ -96,7 +101,9 @@ export default function Publicar({ onPublicado }) {
         </AvisoNaTela>
       ) : null}
       {falha ? (
-        <AvisoNaTela variant="error">Não foi possível publicar. Tente de novo.</AvisoNaTela>
+        <AvisoNaTela variant="error">
+          {FALHAS[falha] ?? 'Não foi possível publicar. Tente de novo.'}
+        </AvisoNaTela>
       ) : null}
       {publicado ? <AvisoNaTela variant="success">Publicado.</AvisoNaTela> : null}
       <div className="acoes">
@@ -117,7 +124,9 @@ export default function Publicar({ onPublicado }) {
           {foto ? 'Trocar a foto' : 'Colocar foto'}
         </label>
       </div>
-      <p className="nota">Todas as pessoas com conta podem ver.</p>
+      <p className="nota">
+        Todas as pessoas com conta podem ver. Até 10 publicações e 5 fotos por dia.
+      </p>
     </Form>
   );
 }

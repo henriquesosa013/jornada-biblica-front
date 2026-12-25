@@ -12,6 +12,7 @@ const FIELDS = ['email', 'password'];
 // Avisos que chegam pela navegação (estado da rota): vindo do cadastro ou de acesso expirado.
 const NOTICES = {
   'account-created': { variant: 'success', text: 'Conta criada. Entre para continuar.' },
+  'account-deleted': { variant: 'success', text: 'Sua conta foi apagada.' },
   expired: { variant: 'info', text: 'Seu acesso expirou. Entre de novo para continuar.' },
 };
 
@@ -31,6 +32,7 @@ export default function Entrar() {
   const [callState, setCallState] = useState('ready');
   const [badCredentials, setBadCredentials] = useState(false);
   const [suspended, setSuspended] = useState(false);
+  const [blocked, setBlocked] = useState(false);
   // Proteção na ação contra envio duplo (NFR1.4): vale mesmo antes de o botão ser redesenhado.
   const sending = useRef(false);
   const mounted = useRef(true);
@@ -71,6 +73,7 @@ export default function Entrar() {
     setCallState('loading');
     setBadCredentials(false);
     setSuspended(false);
+    setBlocked(false);
 
     const result = await apiClient.login(
       { email: values.email.trim(), password: values.password },
@@ -94,6 +97,9 @@ export default function Entrar() {
     } else if (result.kind === 'suspended') {
       setCallState('ready');
       setSuspended(true);
+    } else if (result.kind === 'limit') {
+      setCallState('ready');
+      setBlocked(true);
     } else {
       // unavailable ou unexpected: "Tentar de novo" reenvia os mesmos dados.
       setCallState('error');
@@ -117,7 +123,7 @@ export default function Entrar() {
     <div className="tela-formulario" data-testid="tela-entrar">
       <h1>Entrar</h1>
 
-      {notice && !badCredentials && !suspended ? (
+      {notice && !badCredentials && !suspended && !blocked ? (
         <AvisoNaTela variant={notice.variant} testId="aviso-da-tela" className="mb-3">
           {notice.text}
         </AvisoNaTela>
@@ -131,6 +137,12 @@ export default function Entrar() {
       {suspended ? (
         <AvisoNaTela variant="error" testId="aviso-suspensa" className="mb-3">
           Esta conta está suspensa. Fale com quem administra o site.
+        </AvisoNaTela>
+      ) : null}
+
+      {blocked ? (
+        <AvisoNaTela variant="error" testId="aviso-muitas-tentativas" className="mb-3">
+          Muitas tentativas. Para proteger a conta, espere 15 minutos e tente de novo.
         </AvisoNaTela>
       ) : null}
 

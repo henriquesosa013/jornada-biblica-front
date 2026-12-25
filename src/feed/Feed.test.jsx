@@ -174,6 +174,33 @@ describe('Feed', () => {
     expect(screen.getByTestId('campo-publicacao')).toHaveValue('Oi');
   });
 
+  it('avisa quando passou do limite de publicações do dia, e guarda o texto', async () => {
+    server.use(http.post(`${API}/feed`, () => new HttpResponse(null, { status: 429 })));
+    const { user } = abrir();
+    await user.type(await screen.findByTestId('campo-publicacao'), 'Oi');
+    await user.click(screen.getByTestId('publicar'));
+    expect(await screen.findByText(/já publicou 10 vezes hoje/)).toBeInTheDocument();
+    expect(screen.getByTestId('campo-publicacao')).toHaveValue('Oi');
+  });
+
+  it('avisa quando passou do limite de fotos do dia, e não publica sem a foto', async () => {
+    reduzirFoto.mockResolvedValue(new Blob(['x'], { type: 'image/jpeg' }));
+    const { user, apiClient } = abrir();
+    await screen.findByTestId('campo-publicacao');
+    // Sem o MSW: neste ambiente ele às vezes interrompe o envio de um arquivo.
+    const request = vi.spyOn(apiClient, 'request');
+    request.mockResolvedValue({ ok: false, kind: 'limit' });
+    await user.type(await screen.findByTestId('campo-publicacao'), 'Oi');
+    await user.upload(
+      screen.getByTestId('escolher-foto'),
+      new File(['x'], 'f.png', { type: 'image/png' }),
+    );
+    await screen.findByAltText('Foto escolhida');
+    await user.click(screen.getByTestId('publicar'));
+    expect(await screen.findByText(/já enviou 5 fotos hoje/)).toBeInTheDocument();
+    expect(request.mock.calls.map(([{ path }]) => path)).toEqual(['/upload-feed']);
+  });
+
   it('"Ver mais antigas" acrescenta a página seguinte', async () => {
     posts = Array.from({ length: 20 }, (_, i) => post(100 - i));
     const { user } = abrir();

@@ -38,6 +38,7 @@ export async function publicar(apiClient, { texto: description, foto }) {
       body: corpo,
       auth: true,
     });
+    if (envio.kind === 'limit') return { ok: false, kind: 'photo-limit' };
     if (!envio.ok) return envio;
     photo = envio.data?.filename;
     if (!texto(photo)) return unexpected();

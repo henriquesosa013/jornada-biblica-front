@@ -4,6 +4,7 @@ import { TIMING } from './config.js';
 const EMAIL_IN_USE_TEXT = 'usuario ja existe';
 const ALREADY_ANSWERED_TEXT = 'você já respondeu essa pergunta';
 const TOKEN_ERROR_TEXT = 'erro no token';
+const WRONG_PASSWORD_TEXT = 'senha incorreta';
 
 const failure = (kind) => ({ ok: false, kind });
 
@@ -20,6 +21,9 @@ function parseBody(text) {
 function classifyByRoute(route, status, body) {
   if (route === 'POST /register' && status === 400 && body?.erro === EMAIL_IN_USE_TEXT) {
     return 'email-in-use';
+  }
+  if (route === 'DELETE /users/me' && status === 400 && body?.erro === WRONG_PASSWORD_TEXT) {
+    return 'bad-credentials';
   }
   if (route === 'POST /login' && status === 403) return 'suspended';
   if (route === 'POST /login' && (status === 404 || status === 400)) {
@@ -38,7 +42,8 @@ function classifyByRoute(route, status, body) {
 /**
  * ApiClient: único lugar que fala com a API (ADR-002). Devolve sempre `{ok: true, data}` ou
  * `{ok: false, kind}`, com `kind` em: email-in-use, bad-credentials, session-expired,
- * already-answered, conflict, suspended, unavailable, unexpected. Nunca lança por causa de uma resposta da API.
+ * already-answered, conflict, suspended, limit, unavailable, unexpected. Nunca lança por causa de uma
+ * resposta da API.
  *
  * @param {object} options
  * @param {string} options.baseUrl endereço configurado da API (VITE_API_URL)
@@ -93,6 +98,8 @@ export function createApiClient({
     }
     // 409: a API entendeu, mas a situação já mudou (batalha encerrada, já aberta...).
     if (response.status === 409) return failure('conflict');
+    // 429: passou do limite (senhas erradas, publicações ou fotos do dia).
+    if (response.status === 429) return failure('limit');
     if (response.status >= 500) return failure('unavailable');
     return failure('unexpected');
   }

@@ -102,6 +102,15 @@ export default function BibleArea() {
     navigate(linkBiblia(livro, numero));
   }
 
+  // A API manda os livros na ordem da Bíblia.
+  const posicao = livros.dados.indexOf(livro);
+  const proximoLivro = posicao === -1 ? null : (livros.dados[posicao + 1] ?? null);
+
+  function irParaProximoLivro() {
+    focoPendente.current = true;
+    navigate(linkBiblia(proximoLivro, 1));
+  }
+
   return (
     <section aria-labelledby="titulo-biblia" data-testid="tela-biblia">
       <div className="bible-topo">
@@ -142,6 +151,8 @@ export default function BibleArea() {
           lidos={lidos}
           onMarcarLido={marcarLido}
           onNavegar={irParaVizinho}
+          proximoLivro={proximoLivro}
+          onProximoLivro={irParaProximoLivro}
           voltarPara={livro === null ? undefined : linkBiblia(livro)}
           tituloRef={tituloRef}
         />

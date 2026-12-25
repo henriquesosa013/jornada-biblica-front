@@ -242,6 +242,19 @@ describe('Área Bíblia: capítulo vizinho e foco', () => {
     expect(botao).toHaveFocus();
   });
 
+  it('no fim do livro, leva ao capítulo 1 do livro seguinte; no fim da Bíblia, para', async () => {
+    const { user } = renderApp({ route: linkBiblia('Gênesis', 3) });
+
+    await user.click(await screen.findByRole('button', { name: 'Próximo livro: Êxodo' }));
+    expect(route()).toBe(linkBiblia('Êxodo', 1));
+    expect(await screen.findByText('Estes são os nomes dos filhos.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Êxodo 1' })).toHaveFocus();
+
+    await user.click(screen.getByTestId('livro-1 Samuel'));
+    await user.click(await screen.findByTestId('capitulo-3'));
+    expect(await screen.findByRole('button', { name: 'Próximo capítulo' })).toBeDisabled();
+  });
+
   it('com o capítulo fora da lista, os dois botões ficam desativados e a grade continua', async () => {
     renderApp({ route: linkBiblia('Gênesis', 40) });
 

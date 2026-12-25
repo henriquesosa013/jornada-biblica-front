@@ -39,6 +39,28 @@ describe('NavegacaoCapitulo', () => {
     expect(proximo()).toBeDisabled();
   });
 
+  it('no último capítulo, o segundo botão leva ao próximo livro', async () => {
+    const user = userEvent.setup();
+    const props = renderNav({
+      capituloAtual: 3,
+      proximoLivro: 'Êxodo',
+      onProximoLivro: vi.fn(),
+    });
+    await user.click(screen.getByRole('button', { name: 'Próximo livro: Êxodo' }));
+    expect(props.onProximoLivro).toHaveBeenCalledOnce();
+    expect(props.onNavegar).not.toHaveBeenCalled();
+  });
+
+  it('no meio do livro ou com a lista não pronta, não oferece o próximo livro', () => {
+    const { unmount } = render(
+      <NavegacaoCapitulo capitulos={[1, 2]} pronta capituloAtual={1} proximoLivro="Êxodo" />,
+    );
+    expect(proximo()).toBeEnabled();
+    unmount();
+    renderNav({ capitulos: [], pronta: false, capituloAtual: null, proximoLivro: 'Êxodo' });
+    expect(proximo()).toBeDisabled();
+  });
+
   it('os dois ficam desativados com um só capítulo', () => {
     renderNav({ capitulos: [7], capituloAtual: 7 });
 

@@ -24,6 +24,8 @@ export default function ColunaTexto({
   lidos = [],
   onMarcarLido,
   onNavegar,
+  proximoLivro,
+  onProximoLivro,
   voltarPara,
   tituloRef,
 }) {
@@ -94,6 +96,8 @@ export default function ColunaTexto({
             pronta={estadoCapitulos === 'ready'}
             capituloAtual={capitulo}
             onNavegar={onNavegar}
+            proximoLivro={proximoLivro}
+            onProximoLivro={onProximoLivro}
           />
         </>
       ) : (

@@ -890,15 +890,6 @@ main:focus {
   font-style: normal;
 }
 
-.rodape-conteudo {
-  text-align: center;
-}
-
-.rodape a {
-  margin-top: 0.5rem;
-  color: inherit;
-}
-
 /* Textos longos, como o da Privacidade */
 .texto-corrido h2 {
   margin-top: 2rem;

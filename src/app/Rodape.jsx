@@ -1,7 +1,6 @@
 import { Container } from 'react-bootstrap';
-import { Link } from 'react-router-dom';
 
-/** Fim de todas as telas: as colinas da página inicial, um versículo e a privacidade. */
+/** Fim de todas as telas: as colinas da página inicial e um versículo. */
 export default function Rodape() {
   return (
     <footer className="rodape" data-testid="rodape">
@@ -23,9 +22,6 @@ export default function Rodape() {
             </p>
             <cite>Salmos 119:105</cite>
           </blockquote>
-          <Link to="/privacidade" className="link-toque" data-testid="rodape-privacidade">
-            Privacidade
-          </Link>
         </Container>
       </div>
     </footer>

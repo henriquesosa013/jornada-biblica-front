@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { Button } from 'react-bootstrap';
 import { useServices } from '../shared/services.jsx';
 import EstadoDaChamada from '../shared/ui/EstadoDaChamada.jsx';
+import ApagarConta from './ApagarConta.jsx';
 import { carregarPerfil } from './perfilApi.js';
 
 // O resultado guardado leva a tentativa a que pertence: "Tentar de novo" volta a pendente na mesma
@@ -38,7 +40,45 @@ function usePerfil(apiClient) {
   };
 }
 
-/** Tela Perfil (T9), protegida por login: nome, e-mail e pontuação de quem entrou (US5.1). */
+function MinhaConta() {
+  const [apagando, setApagando] = useState(false);
+  const botaoRef = useRef(null);
+  const voltouRef = useRef(false);
+
+  // Quem desiste volta ao botão de onde saiu.
+  useEffect(() => {
+    if (!apagando && voltouRef.current) botaoRef.current?.focus();
+  }, [apagando]);
+
+  return (
+    <section className="bloco mt-4" aria-labelledby="titulo-apagar">
+      <h2 id="titulo-apagar">Apagar minha conta</h2>
+      {apagando ? (
+        <ApagarConta
+          onCancelar={() => {
+            voltouRef.current = true;
+            setApagando(false);
+          }}
+        />
+      ) : (
+        <>
+          <p>Apaga a conta e tudo o que é seu no site.</p>
+          <Button
+            ref={botaoRef}
+            type="button"
+            variant="outline-secondary"
+            onClick={() => setApagando(true)}
+            data-testid="apagar-conta"
+          >
+            Quero apagar
+          </Button>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** Tela Perfil (T9), protegida por login: os dados de quem entrou (US5.1) e apagar a conta. */
 export default function Perfil() {
   const { apiClient } = useServices();
   const { estado, perfil, tentarDeNovo } = usePerfil(apiClient);
@@ -57,14 +97,17 @@ export default function Perfil() {
       </h1>
       <EstadoDaChamada esboco="lista" state={estado} onRetry={repetir}>
         {perfil ? (
-          <dl className="dados" data-testid="perfil-dados">
-            <dt>Nome</dt>
-            <dd className="text-break">{perfil.name}</dd>
-            <dt>E-mail</dt>
-            <dd className="text-break">{perfil.email}</dd>
-            <dt>Pontuação</dt>
-            <dd>{perfil.score}</dd>
-          </dl>
+          <>
+            <dl className="dados" data-testid="perfil-dados">
+              <dt>Nome</dt>
+              <dd className="text-break">{perfil.name}</dd>
+              <dt>E-mail</dt>
+              <dd className="text-break">{perfil.email}</dd>
+              <dt>Pontuação</dt>
+              <dd>{perfil.score}</dd>
+            </dl>
+            <MinhaConta />
+          </>
         ) : null}
       </EstadoDaChamada>
     </section>

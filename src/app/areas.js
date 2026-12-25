@@ -25,6 +25,7 @@ import MeusVersiculos from '../bible/MeusVersiculos.jsx';
 import Duvidas from '../duvidas/Duvidas.jsx';
 import Feed from '../feed/Feed.jsx';
 import Painel from '../painel/Painel.jsx';
+import Privacidade from '../privacidade/Privacidade.jsx';
 import QuizArea from '../quiz/QuizArea.jsx';
 import Ranking from '../ranking/Ranking.jsx';
 
@@ -162,6 +163,16 @@ export const areas = [
     requiresLogin: false,
     guestOnly: true,
     component: CriarConta,
+  },
+  {
+    id: 'privacidade',
+    lateral: true,
+    label: 'Privacidade',
+    path: '/privacidade',
+    inMenu: false,
+    requiresLogin: false,
+    guestOnly: false,
+    component: Privacidade,
   },
 ];
 

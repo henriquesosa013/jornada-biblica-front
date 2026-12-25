@@ -893,3 +893,22 @@ main:focus {
   font-size: 1rem;
   font-style: normal;
 }
+
+.rodape-conteudo {
+  text-align: center;
+}
+
+.rodape a {
+  margin-top: 0.5rem;
+  color: inherit;
+}
+
+/* Textos longos, como o da Privacidade */
+.texto-corrido h2 {
+  margin-top: 2rem;
+  font-size: 1.375rem;
+}
+
+.texto-corrido li {
+  margin-bottom: 0.5rem;
+}

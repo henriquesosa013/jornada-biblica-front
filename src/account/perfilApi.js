@@ -10,6 +10,13 @@
 const unexpected = () => ({ ok: false, kind: 'unexpected' });
 
 /**
+ * DELETE /users/me: apaga a conta e tudo o que é da pessoa. `kind` em caso de recusa:
+ * `bad-credentials` (senha errada) ou `limit` (muitas tentativas).
+ */
+export const apagarConta = (apiClient, password) =>
+  apiClient.request({ method: 'DELETE', path: '/users/me', body: { password }, auth: true });
+
+/**
  * GET /users/me: nome, e-mail e pontuação de quem está logada.
  * @returns {Promise<{ok: true, data: {name: string, email: string, score: number}} | {ok: false, kind: string}>}
  */

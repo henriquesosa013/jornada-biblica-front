@@ -743,7 +743,8 @@ input[type='file']:focus-visible + label {
   }
 }
 
-/* Ramos nas margens: acompanham a rolagem no pé da janela e ficam atrás de tudo. */
+/* Ramos nas margens: nascem nas colinas do rodapé e se repetem para cima, presos à página. O que
+   não cabe inteiro passa para uma coluna ao lado, que fica escondida. */
 .pagina {
   position: relative;
   z-index: 0;
@@ -752,7 +753,11 @@ input[type='file']:focus-visible + label {
 @media (min-width: 82em) {
   .ramo {
     --largura: calc((100vw - 1140px) / 2 - 1.5rem);
-    display: block;
+    display: flex;
+    flex-flow: column-reverse wrap;
+    align-content: flex-start;
+    gap: 7rem 0;
+    overflow: hidden;
     position: absolute;
     z-index: -1;
     top: 0;
@@ -769,12 +774,14 @@ input[type='file']:focus-visible + label {
   }
 
   .ramo svg {
-    --desenho: min(var(--largura), 13rem);
-    display: block;
-    position: sticky;
-    top: calc(100vh - var(--desenho) * 3.375);
-    width: var(--desenho);
-    margin-inline: auto;
+    flex: none;
+    width: 100%;
+    height: calc(min(var(--largura), 13rem) * 3.375);
+  }
+
+  /* Na página inicial, começam depois da paisagem da abertura. */
+  .pagina:has(> .inicio) .ramo {
+    top: 36rem;
   }
 }
 

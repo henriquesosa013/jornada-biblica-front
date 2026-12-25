@@ -25,15 +25,21 @@ function Ramo() {
   );
 }
 
-/** Ramos de oliveira nas margens das telas grandes, onde só havia fundo. É só desenho. */
+// Quantos ramos cabem depende da altura da página: o CSS mostra só os que cabem inteiros.
+const RAMOS = Array.from({ length: 24 }, (_, i) => <Ramo key={i} />);
+
+/**
+ * Ramos de oliveira nas margens das telas grandes, onde só havia fundo. É só desenho, e parado:
+ * rola junto com a página, como o resto do conteúdo.
+ */
 export default function Ramos() {
   return (
     <>
       <div className="ramo" aria-hidden="true">
-        <Ramo />
+        {RAMOS}
       </div>
       <div className="ramo ramo-direita" aria-hidden="true">
-        <Ramo />
+        {RAMOS}
       </div>
     </>
   );

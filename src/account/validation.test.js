@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { MESSAGES, validateEmail, validateLogin, validateRegister } from './validation.js';
+import {
+  MESSAGES,
+  NAME_MAX,
+  validateEmail,
+  validateLogin,
+  validateName,
+  validateRegister,
+} from './validation.js';
 import { createReturnTo } from '../app/returnTo.js';
 
 describe('validação dos formulários', () => {
@@ -16,6 +23,11 @@ describe('validação dos formulários', () => {
       email: 'Informe um e-mail válido.',
       password: 'Informe uma senha.',
     });
+  });
+
+  it('o nome tem no máximo 60 letras, sem contar os espaços das pontas', () => {
+    expect(validateName(` ${'a'.repeat(NAME_MAX)} `)).toBeNull();
+    expect(validateName('a'.repeat(NAME_MAX + 1))).toBe('O nome pode ter até 60 letras.');
   });
 
   it('e-mail mal formado é recusado', () => {

@@ -37,15 +37,7 @@ describe('fluxos de ponta a ponta (AppShell + conta + ApiClient + API simulada)'
     await user.type(screen.getByLabelText('Senha'), 'segredo');
     await user.click(screen.getByTestId('enviar'));
 
-    // Cadastro bem-sucedido -> Entrar com aviso e e-mail sugerido.
-    await waitFor(() => expect(route()).toBe('/entrar'));
-    expect(screen.getByTestId('aviso-da-tela')).toHaveTextContent(
-      'Conta criada. Entre para continuar.',
-    );
-    await user.type(screen.getByLabelText('Senha'), 'segredo');
-    await user.click(screen.getByTestId('enviar'));
-
-    // Entrada -> página inicial logada, com o menu de sessão.
+    // Cadastro bem-sucedido -> página inicial já logada, com o menu de sessão.
     await waitFor(() => expect(route()).toBe('/'));
     expect(sessionStore.current().status).toBe('signed-in');
     expect(window.localStorage.getItem(TOKEN_KEY)).toBe('token-do-ana');

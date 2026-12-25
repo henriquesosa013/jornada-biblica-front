@@ -5,13 +5,13 @@ import { useServices } from '../shared/services.jsx';
 import AvisoNaTela from '../shared/ui/AvisoNaTela.jsx';
 import CampoDeFormulario from '../shared/ui/CampoDeFormulario.jsx';
 import EstadoDaChamada from '../shared/ui/EstadoDaChamada.jsx';
-import { validateField, validateRegister } from './validation.js';
+import { NAME_MAX, validateField, validateRegister } from './validation.js';
 
 const FIELDS = ['name', 'email', 'password'];
 
 // T2: criar conta (F2).
 export default function CriarConta() {
-  const { apiClient } = useServices();
+  const { apiClient, sessionStore, returnTo } = useServices();
   const navigate = useNavigate();
   const [values, setValues] = useState({ name: '', email: '', password: '' });
   const [errors, setErrors] = useState({});
@@ -62,16 +62,24 @@ export default function CriarConta() {
     setEmailInUse(false);
 
     const email = values.email.trim();
+    const { password } = values;
+    const onState = (state) => mounted.current && setCallState(state);
     const result = await apiClient.register(
-      { name: values.name.trim(), email, password: values.password },
-      { onState: (state) => mounted.current && setCallState(state) },
+      { name: values.name.trim(), email, password },
+      { onState },
     );
+    // Conta criada: entra com os mesmos dados, sem pedir tudo de novo.
+    const login = result.ok ? await apiClient.login({ email, password }, { onState }) : null;
 
     sending.current = false;
     if (!mounted.current) return;
     setSubmitting(false);
 
-    if (result.ok) {
+    if (login?.ok) {
+      sessionStore.start(login.data.token);
+      navigate(returnTo.consume() ?? '/', { replace: true });
+    } else if (result.ok) {
+      // A conta existe, mas não deu para entrar agora: a pessoa entra pela outra tela.
       navigate('/entrar', { state: { notice: 'account-created', email } });
     } else if (result.kind === 'email-in-use') {
       setCallState('ready');
@@ -114,6 +122,7 @@ export default function CriarConta() {
           label="Nome"
           name="name"
           autoComplete="name"
+          maxLength={NAME_MAX}
           value={values.name}
           onChange={handleChange('name')}
           onBlur={handleBlur('name')}
@@ -162,6 +171,12 @@ export default function CriarConta() {
       </Form>
 
       <p className="mt-3 mb-0">
+        Veja o que guardamos e quem vê:{' '}
+        <Link to="/privacidade" className="link-toque" data-testid="link-privacidade">
+          Privacidade
+        </Link>
+      </p>
+      <p className="mb-0">
         Já tem conta?{' '}
         <Link to="/entrar" className="link-toque" data-testid="link-entrar">
           Entrar

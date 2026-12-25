@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { TOKEN_KEY } from '../shared/sessionStore.js';
 import { API, server } from '../test/server.js';
 import { renderApp } from '../test/renderApp.jsx';
@@ -22,22 +22,58 @@ async function fillLogin(user, { email = 'ana@exemplo.com', password = 'segredo'
 }
 
 describe('Criar conta (T2)', () => {
-  it('cadastro válido leva a Entrar com o e-mail preenchido e o aviso de conta criada', async () => {
+  beforeEach(() => {
+    server.use(http.post(`${API}/login`, () => HttpResponse.json({ token: 'tok-novo' })));
+  });
+
+  it('cadastro válido já entra, sem pedir os dados outra vez', async () => {
     let sent = null;
+    let login = null;
+    server.use(
+      http.post(`${API}/login`, async ({ request }) => {
+        login = await request.json();
+        return HttpResponse.json({ token: 'tok-novo' });
+      }),
+    );
     server.use(
       http.post(`${API}/register`, async ({ request }) => {
         sent = await request.json();
         return HttpResponse.json({ name: 'Ana', email: 'ana@exemplo.com' }, { status: 201 });
       }),
     );
-    const { user } = renderApp({ route: '/criar-conta' });
+    const { user, sessionStore } = renderApp({ route: '/criar-conta' });
     expect(screen.getByLabelText('Nome')).toHaveFocus();
 
     await fillRegister(user, {});
     await user.click(screen.getByTestId('enviar'));
 
-    await waitFor(() => expect(route()).toBe('/entrar'));
+    await waitFor(() => expect(route()).toBe('/'));
     expect(sent).toEqual({ name: 'Ana', email: 'ana@exemplo.com', password: 'segredo' });
+    expect(login).toEqual({ email: 'ana@exemplo.com', password: 'segredo' });
+    expect(sessionStore.current().status).toBe('signed-in');
+    expect(window.localStorage.getItem(TOKEN_KEY)).toBe('tok-novo');
+  });
+
+  it('depois do cadastro, abre a tela que a pessoa queria', async () => {
+    server.use(http.post(`${API}/register`, () => new HttpResponse(null, { status: 201 })));
+    const { user } = renderApp({ route: '/ranking' });
+    await waitFor(() => expect(route()).toBe('/entrar'));
+    await user.click(screen.getByTestId('link-criar-conta'));
+    await fillRegister(user, {});
+    await user.click(screen.getByTestId('enviar'));
+    await waitFor(() => expect(route()).toBe('/ranking'));
+  });
+
+  it('se a conta foi criada mas a entrada falhou, leva a Entrar com o e-mail e o aviso', async () => {
+    server.use(
+      http.post(`${API}/register`, () => new HttpResponse(null, { status: 201 })),
+      http.post(`${API}/login`, () => new HttpResponse(null, { status: 503 })),
+    );
+    const { user } = renderApp({ route: '/criar-conta' });
+    await fillRegister(user, {});
+    await user.click(screen.getByTestId('enviar'));
+
+    await waitFor(() => expect(route()).toBe('/entrar'));
     expect(screen.getByTestId('aviso-da-tela')).toHaveTextContent(
       'Conta criada. Entre para continuar.',
     );
@@ -122,7 +158,7 @@ describe('Criar conta (T2)', () => {
     await waitFor(() => expect(screen.getByTestId('enviar')).toBeDisabled());
     fireEvent.submit(form);
     release();
-    await waitFor(() => expect(route()).toBe('/entrar'));
+    await waitFor(() => expect(route()).toBe('/'));
     expect(calls).toBe(1);
   });
 
@@ -142,7 +178,7 @@ describe('Criar conta (T2)', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Tentar de novo' }));
 
-    await waitFor(() => expect(route()).toBe('/entrar'));
+    await waitFor(() => expect(route()).toBe('/'));
     expect(bodies).toHaveLength(2);
     expect(bodies[1]).toEqual(bodies[0]);
   });
@@ -180,6 +216,22 @@ describe('Entrar (T3)', () => {
     expect(screen.getByLabelText('Senha')).toHaveFocus();
     expect(sessionStore.current().status).toBe('signed-out');
     expect(window.localStorage.length).toBe(0);
+  });
+
+  it('muitas tentativas: diz para esperar, sem falar em senha errada', async () => {
+    server.use(
+      http.post(`${API}/login`, () =>
+        HttpResponse.json({ erro: 'muitas tentativas', faltamMin: 15 }, { status: 429 }),
+      ),
+    );
+    const { user } = renderApp({ route: '/entrar' });
+    await fillLogin(user, {});
+    await user.click(screen.getByTestId('enviar'));
+
+    expect(await screen.findByTestId('aviso-muitas-tentativas')).toHaveTextContent(
+      'espere 15 minutos',
+    );
+    expect(screen.queryByTestId('aviso-credenciais')).not.toBeInTheDocument();
   });
 
   it('API indisponível mostra "Tentar de novo" e o reenvio entra com os mesmos dados', async () => {

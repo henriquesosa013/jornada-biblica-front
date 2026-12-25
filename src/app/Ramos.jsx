@@ -1,3 +1,6 @@
+import { useLocation } from 'react-router-dom';
+import { areaDe } from './areas.js';
+
 // Folhas aos pares ao longo do ramo: [x, y, lado, tamanho].
 const FOLHAS = Array.from({ length: 9 }, (_, i) => {
   const y = 470 - i * 48;
@@ -25,21 +28,20 @@ function Ramo() {
   );
 }
 
-// Quantos ramos cabem depende da altura da página: o CSS mostra só os que cabem inteiros.
-const RAMOS = Array.from({ length: 24 }, (_, i) => <Ramo key={i} />);
-
 /**
- * Ramos de oliveira nas margens das telas grandes, onde só havia fundo. É só desenho, e parado:
- * rola junto com a página, como o resto do conteúdo.
+ * Um ramo de oliveira de cada lado, plantado nas colinas do rodapé, nas telas grandes. É só desenho,
+ * e parado. Na Bíblia não aparece, para nada disputar a atenção com a leitura.
  */
 export default function Ramos() {
+  const { pathname } = useLocation();
+  if (areaDe(pathname)?.id === 'biblia') return null;
   return (
     <>
-      <div className="ramo" aria-hidden="true">
-        {RAMOS}
+      <div className="ramo" aria-hidden="true" data-testid="ramo">
+        <Ramo />
       </div>
-      <div className="ramo ramo-direita" aria-hidden="true">
-        {RAMOS}
+      <div className="ramo ramo-direita" aria-hidden="true" data-testid="ramo">
+        <Ramo />
       </div>
     </>
   );
